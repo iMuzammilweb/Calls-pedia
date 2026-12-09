@@ -18,10 +18,10 @@ const site = {
   // The first submission sends an activation email to the address below, click it once to start receiving enquiries.
   formAction: 'https://formsubmit.co/callspeedia@gmail.com',
   address: {
-    street: '18 Cyril Child Close',
-    locality: 'Colchester',
+    street: '2nd Floor, 20 North Street',
+    locality: 'Romford',
     region: 'Essex',
-    postcode: 'CO4 3XU',
+    postcode: 'RM1 1BH',
     country: 'United Kingdom',
     countryCode: 'GB',
   },
@@ -36,8 +36,10 @@ const site = {
     { days: ['Saturday'], opens: '10:00', closes: '14:00' },
   ],
   // Service areas and their pages live in src/data/areas.ts.
-  // Map coordinates for the business address (CO4 3XU), used in schema markup.
-  geo: { latitude: 51.887406, longitude: 0.940767 },
+  // Map coordinates for the office address (RM1 1BH, Romford), used in schema markup.
+  geo: { latitude: 51.579137, longitude: 0.179862 },
+  // Centre of the area we serve (Colchester). Used for the service area circle in schema and the geo meta tags.
+  serviceGeo: { latitude: 51.8892, longitude: 0.9042 },
   // Add your profile URLs to show icons in the footer and include them in schema (sameAs).
   social: {
     facebook: '',

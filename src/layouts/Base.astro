@@ -44,8 +44,8 @@ const graph = { '@context': 'https://schema.org', '@graph': [businessSchema, web
 <meta name="theme-color" content="#101114" />
 <meta name="geo.region" content="GB-ESS" />
 <meta name="geo.placename" content="Colchester" />
-<meta name="geo.position" content={`${site.geo.latitude};${site.geo.longitude}`} />
-<meta name="ICBM" content={`${site.geo.latitude}, ${site.geo.longitude}`} />
+<meta name="geo.position" content={`${site.serviceGeo.latitude};${site.serviceGeo.longitude}`} />
+<meta name="ICBM" content={`${site.serviceGeo.latitude}, ${site.serviceGeo.longitude}`} />
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content="Callspeedia" />
 <meta property="og:locale" content="en_GB" />

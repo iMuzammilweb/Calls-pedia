@@ -42,7 +42,7 @@ const schema = [
 <Base title={s.title} description={s.description} image={img} schema={schema}>
 <PageHero crumbs={[{ name: 'Services', url: '/services/' }, { name: s.name }]} eyebrow={cat.name} title={s.h1} lead={s.lead} photo={CAT_PHOTO[s.cat][0]}>
   <Fragment slot="actions"><Btn href={`/contact/?service=${s.slug}`} label="Get a free quote" /><WaBtn msg={`Hi Callspeedia, I'm interested in ${s.name}. Can we have a chat?`} /></Fragment>
-  <HeroCard slot="aside" title={`Get a free ${s.name} quote`} items={['Free, no obligation consultation', 'Clear, fixed pricing up front', 'Local team in Colchester', 'No long term contracts']} />
+  <HeroCard slot="aside" title={`Get a free ${s.name} quote`} items={['Free, no obligation consultation', 'Clear, fixed pricing up front', 'Serving all of Colchester', 'No long term contracts']} />
 </PageHero>
 
 <section class="section s-light" aria-labelledby="ov-title">

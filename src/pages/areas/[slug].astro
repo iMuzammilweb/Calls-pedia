@@ -29,7 +29,7 @@ const faqs: Faq[] = [
   ...a.faqs,
   {
     q: `Do you work with businesses in ${a.name}?`,
-    a: `Yes. We work with businesses around ${list(a.landmarks.slice(0, 2))}, and in nearby ${list(near.map((n) => n.name))}. Our office is in Greenstead, CO4, so we can meet you in ${a.name} or talk by phone, video call or WhatsApp.`,
+    a: `Yes. We work with businesses around ${list(a.landmarks.slice(0, 2))}, and in nearby ${list(near.map((n) => n.name))}. We can meet you in ${a.name} or talk by phone, video call or WhatsApp.`,
   },
 ];
 const img = `/assets/img/photos/${a.photo}.webp`;
@@ -68,7 +68,7 @@ const schema = [
   photo={a.photo}
 >
   <Fragment slot="actions"><Btn href="/contact/" label="Get a free quote" /><WaBtn msg={`Hi Callspeedia, I run a business in ${a.name} and would like to talk about a website.`} /></Fragment>
-  <HeroCard slot="aside" title={`Free website review for ${a.name} businesses`} items={['Free, no obligation consultation', 'Fixed price quote up front', 'Local team in Greenstead, CO4', 'You own your website']} />
+  <HeroCard slot="aside" title={`Free website review for ${a.name} businesses`} items={['Free, no obligation consultation', 'Fixed price quote up front', `We meet you in ${a.name}`, 'You own your website']} />
 </PageHero>
 
 <section class="section s-light seo-sec" aria-labelledby="ov-title">

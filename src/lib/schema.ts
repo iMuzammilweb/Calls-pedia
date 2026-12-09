@@ -24,7 +24,7 @@ export const businessSchema = {
   areaServed: [
     { '@type': 'City', name: 'Colchester', sameAs: 'https://en.wikipedia.org/wiki/Colchester' },
     ...areas.filter((a) => !/^Colchester/.test(a.name)).map((a) => ({ '@type': 'Place', name: `${a.name}, Colchester`, url: abs(aUrl(a)) })),
-    { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: site.geo.latitude, longitude: site.geo.longitude }, geoRadius: '16000' },
+    { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: site.serviceGeo.latitude, longitude: site.serviceGeo.longitude }, geoRadius: '16000' },
   ],
   contactPoint: { '@type': 'ContactPoint', telephone: site.phoneE164, email: site.email, contactType: 'customer service', areaServed: 'GB', availableLanguage: ['en-GB'] },
   slogan: site.tagline,

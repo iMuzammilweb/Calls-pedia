@@ -66,7 +66,7 @@ const services = [
       { t: 'Launch & grow', d: 'We go live, submit your site to Google and support you afterwards.' },
     ],
     local:
-      'Based in Colchester, we design websites for trades, shops, clinics, consultants and hospitality businesses right across the city, from the city centre and the Dutch Quarter to Lexden, Stanway, Highwoods and Wivenhoe. Prefer to talk face to face? We\'re happy to meet locally to plan your project.',
+      'We design websites for trades, shops, clinics, consultants and hospitality businesses right across the city, from the city centre and the Dutch Quarter to Lexden, Stanway, Highwoods and Wivenhoe. Prefer to talk face to face? We\'re happy to meet locally to plan your project.',
     faqs: [
       { q: 'How much does a website cost?', a: "Every project is quoted individually based on the number of pages, features and content needed. After a free consultation we'll send you a clear, fixed quote with no hidden extras." },
       { q: 'How long does it take to build a website?', a: 'Most small business websites take between two and six weeks from kickoff to launch, depending on the size of the site and how quickly content and feedback are available.' },
@@ -256,7 +256,7 @@ const services = [
       { t: 'Go live', d: 'Thorough testing, a smooth launch and support afterwards.' },
     ],
     local:
-      'We\'re Shopify and WooCommerce developers based in Colchester, working with local online shops face to face or remotely, whichever suits you.',
+      'We\'re Shopify and WooCommerce developers for Colchester businesses, working with local online shops face to face or remotely, whichever suits you.',
     faqs: [
       { q: 'Shopify or WooCommerce, which should I choose?', a: "Shopify is ideal if you want an easy, low maintenance platform with hosting included. WooCommerce suits businesses that want full control and already use WordPress. We'll talk you through the pros and cons for your situation." },
       { q: 'Can you customise my existing Shopify theme?', a: 'Yes. We can add custom sections, change layouts, improve product pages and fix theme issues without you having to start again.' },

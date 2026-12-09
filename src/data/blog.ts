@@ -224,7 +224,7 @@ const posts = [
 <p>Link your profile to the most relevant page on your website, usually your homepage or a dedicated location page, and make sure that page loads quickly and makes it easy to get in touch.</p>
 
 <h2>Need a hand?</h2>
-<p>Our <a href="/services/google-business-profile/">Google Business Profile optimisation service</a> takes care of all of this for you, and it pairs perfectly with our wider <a href="/services/local-seo/">local SEO</a> work. Based in Colchester, we help businesses across Colchester get found on Google Maps.</p>
+<p>Our <a href="/services/google-business-profile/">Google Business Profile optimisation service</a> takes care of all of this for you, and it pairs perfectly with our wider <a href="/services/local-seo/">local SEO</a> work. We help businesses across Colchester get found on Google Maps.</p>
 `,
   },
 ];

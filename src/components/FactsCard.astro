@@ -7,7 +7,7 @@ const hours = site.hours.filter((h) => !/closed/i.test(h.time)).map((h) => `${h.
   <p class="facts-title" id="facts-title">Callspeedia at a glance</p>
   <dl class="facts-list">
     <div><dt>What we do</dt><dd>Web design, ecommerce, SEO and digital marketing</dd></div>
-    <div><dt>Based in</dt><dd>{addr.street}, Greenstead, {addr.locality} {addr.postcode}</dd></div>
+    <div><dt>Office</dt><dd>{addr.street}, {addr.locality} {addr.postcode}</dd></div>
     <div><dt>Who we help</dt><dd>Small and growing businesses in and around Colchester</dd></div>
     <div><dt>Services</dt><dd><a class="text-link" href="/services/">{services.length} digital services</a></dd></div>
     <div><dt>Portfolio</dt><dd><a class="text-link" href="/portfolio/">{projects.length} live websites</a></dd></div>

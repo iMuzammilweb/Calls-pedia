@@ -159,16 +159,16 @@ const areas = [
   {
     slug: 'greenstead',
     name: 'Greenstead',
-    short: 'Our home area. Shops, takeaways, landlords and trades next to the University of Essex.',
+    short: 'Shops, takeaways, landlords and trades next to the University of Essex.',
     postcode: 'CO4',
     photo: 'area-greenstead',
     alt: 'Lake in Wivenhoe Park at the University of Essex, next to Greenstead',
     landmarks: ['University of Essex', 'Salary Brook', 'Greenstead roundabout'],
-    description: 'Web design and local SEO in Greenstead, Colchester CO4, from an agency based right here. Websites for shops, takeaways, landlords and trades.',
-    lead: `Callspeedia is based in Greenstead, at Cyril Child Close in CO4. We build websites and run local SEO for the shops, takeaways, landlords and trades on our own doorstep.`,
+    description: 'Web design and local SEO in Greenstead, Colchester CO4. Websites for shops, takeaways, landlords and trades next to the University of Essex.',
+    lead: `We build websites and run local SEO for the shops, takeaways, landlords and trades of Greenstead, CO4, right next to the University of Essex.`,
     intro: [
-      `Greenstead is where we work every day, so we know its customers well. The University of Essex Colchester campus sits right next door, which means thousands of students and staff searching for food, haircuts, phone repairs, rooms to rent and part time work. Alongside them live long established Greenstead families who want reliable local trades.`,
-      `We build websites for takeaways and convenience stores, barbers and beauty salons, letting agents and landlords, and the plumbers, electricians and handymen who work across east Colchester. Because we are local, we can pop round to take photos, talk through your site in person and fix things quickly.`,
+      `Greenstead has a customer mix like nowhere else in Colchester. The University of Essex Colchester campus sits right next door, which means thousands of students and staff searching for food, haircuts, phone repairs, rooms to rent and part time work. Alongside them live long established Greenstead families who want reliable local trades.`,
+      `We build websites for takeaways and convenience stores, barbers and beauty salons, letting agents and landlords, and the plumbers, electricians and handymen who work across east Colchester. We can pop round to take photos, talk through your site in person and fix things quickly.`,
     ],
     local: [
       `Student searches peak at set times of year: arrivals week in late September, January returns and the spring house hunting season. We plan your content and Google Business Profile posts around those dates, so your offers appear when demand is highest.`,
@@ -178,7 +178,7 @@ const areas = [
     services: ['website-design-development', 'google-business-profile', 'social-media-marketing'],
     nearby: ['wivenhoe', 'the-hythe', 'highwoods', 'old-heath'],
     faqs: [
-      { q: 'Can we meet at your office in Greenstead?', a: 'Yes. We are at 18 Cyril Child Close, Colchester CO4 3XU, and we are happy to meet you there or come to your premises in Greenstead. Call or WhatsApp first so we can book a time.' },
+      { q: 'Will you come to my premises in Greenstead?', a: 'Yes. We are happy to visit your shop or office in Greenstead to take photos and talk through your site. Our office is at 2nd Floor, 20 North Street, Romford RM1 1BH. Call or WhatsApp first so we can book a time.' },
       { q: 'Can you help my business reach University of Essex students?', a: 'Yes. We time your Google Business Profile posts and social media around the student calendar, write pages that answer student searches, and can run Instagram ads aimed at the campus area during arrivals week.' },
     ],
   },
