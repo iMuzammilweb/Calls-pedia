@@ -34,7 +34,7 @@ const schema = [
 ];
 ---
 <Base title={p.metaTitle} description={p.description} image={img} ogType="article" schema={schema}>
-<PageHero crumbs={[{ name: 'Blog', url: '/blog/' }, { name: p.title }]} eyebrow={p.category} title={p.title} lead={p.excerpt} photo={postPhotoName(p)}>
+<PageHero crumbs={[{ name: 'Blog', url: '/blog/' }, { name: p.title }]} eyebrow={p.category} title={p.title} lead={p.description} photo={postPhotoName(p)}>
   <p slot="extra" class="post-head-meta"><span><Icon name="user" />CallsPedia Team</span><span><Icon name="calendar" /><time datetime={p.date}>{fmtDate(p.date)}</time></span><span><Icon name="clock" />{p.readTime} min read</span></p>
 </PageHero>
 <section class="section s-light">
@@ -57,7 +57,7 @@ const schema = [
 <section class="section s-dark2" aria-labelledby="more-title">
   <div class="container">
     <SecHead lbl="Keep reading" title='More from <span class="muted">the blog</span>' id="more-title" />
-    <div class="post-grid">{others.map((x, i) => <PostCard p={x} i={i} />)}</div>
+    <div class="post-grid">{others.map((x, i) => <PostCard p={x} i={i} compact />)}</div>
   </div>
 </section>
 </Base>

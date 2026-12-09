@@ -11,8 +11,7 @@ import SvcCard from '../../components/SvcCard.astro';
 import AreaChips from '../../components/AreaChips.astro';
 import ProcessSection from '../../components/ProcessSection.astro';
 import FaqSection from '../../components/FaqSection.astro';
-import { testimonials } from '../../data/portfolio';
-import { site, services, areas, bySlug, catOf, sUrl, abs, tel, CAT_PHOTO, type Service } from '../../lib/utils';
+import { site, services, projects, areas, bySlug, catOf, sUrl, abs, tel, CAT_PHOTO, projectFor, type Service } from '../../lib/utils';
 import { breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -23,7 +22,7 @@ const { s } = Astro.props;
 const cat = catOf(s.cat);
 const url = sUrl(s);
 const img = `/assets/img/photos/${CAT_PHOTO[s.cat][0]}.webp`;
-const t = testimonials[({ web: 0, ecom: 2, seo: 1, marketing: 1 } as Record<string, number>)[s.cat] || 0];
+const work = projectFor(s.slug);
 const schema = [
   {
     '@type': 'Service',
@@ -57,14 +56,13 @@ const schema = [
     <div class="included-card reveal">
       <h3>What's included</h3>
       <ul class="checklist">{s.included.map((x) => <li><span class="ck"><Icon name="check" /></span><span>{x}</span></li>)}</ul>
-      <p class="included-note">Every package is built around your business. We'll confirm exactly what's included in your fixed quote.</p>
     </div>
   </div>
 </section>
 
 <section class="section s-dark" aria-labelledby="ben-title">
   <div class="container">
-    <SecHead lbl="Benefits" title='What you get with <span class="muted">CallsPedia</span>' id="ben-title" />
+    <SecHead lbl="Benefits" title={`${s.name}: <span class="muted">what you get</span>`} id="ben-title" />
     <div class="grid-4">{s.benefits.map((b, i) => <div class="card hov reveal" style={`--d:${i * 0.07}s`}><span class="ic"><Icon name={b.icon} /></span><h3>{b.t}</h3><p>{b.d}</p></div>)}</div>
   </div>
 </section>
@@ -79,22 +77,25 @@ const schema = [
       <p class="prose-lg">{s.local}</p>
       <AreaChips list={areas.slice(0, 10)} />
     </div>
-    <figure class="card quote-card reveal">
-      <!-- SAMPLE TESTIMONIAL: replace with a genuine client review. -->
-      <Icon name="quote" class="big-q" />
-      <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
-      <blockquote>{t.quote}</blockquote>
-      <figcaption class="t-person"><span class="avatar">{t.name.charAt(0)}</span><span><b>{t.name}</b><span>{t.role}</span></span></figcaption>
+    <figure class="card work-card reveal">
+      <a class="work-media" href={work.url} target="_blank" rel="noopener" aria-label={`Visit the ${work.name} website (opens in a new tab)`}><img src={`/assets/img/projects/${work.slug}.webp`} width="1120" height="630" loading="lazy" decoding="async" alt={`Homepage of the ${work.name} website`} /></a>
+      <figcaption class="work-info">
+        <Label text="Recent work" />
+        <h3>{work.name}</h3>
+        <p>{work.industry}, {work.location}</p>
+        <ul class="tags">{work.services.map((x) => <li><span class="tag">{x}</span></li>)}</ul>
+        <a class="link-arrow" href="/portfolio/">See all {projects.length} projects <Icon name="arrowUR" /></a>
+      </figcaption>
     </figure>
   </div>
 </section>
 
-<FaqSection faqs={s.faqs} title={`${s.name} <span class="muted">FAQs</span>`} cls="s-dark" />
+<FaqSection faqs={s.faqs} title={`${s.name} <span class="muted">FAQs</span>`} cls="s-dark" text={s.description} />
 
 <section class="section s-dark2" aria-labelledby="rel-title">
   <div class="container">
     <SecHead lbl="Explore more" title='Related <span class="muted">services</span>' id="rel-title"><Btn slot="action" href="/services/" label="All services" cls="btn-glass" /></SecHead>
-    <div class="grid-3">{s.related.map((slug, i) => <SvcCard s={bySlug[slug]} i={i} />)}</div>
+    <div class="grid-3">{s.related.map((slug, i) => <SvcCard s={bySlug[slug]} i={i} compact />)}</div>
   </div>
 </section>
 </Base>

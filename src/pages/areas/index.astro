@@ -6,7 +6,6 @@ import Label from '../../components/Label.astro';
 import PageHero from '../../components/PageHero.astro';
 import SecHead from '../../components/SecHead.astro';
 import AreaCard from '../../components/AreaCard.astro';
-import FactsCard from '../../components/FactsCard.astro';
 import FaqSection from '../../components/FaqSection.astro';
 import { areas, aUrl, abs, addrLine, type Faq } from '../../lib/utils';
 import { breadcrumbSchema, faqSchema } from '../../lib/schema';
@@ -17,6 +16,10 @@ const faqs: Faq[] = [
   { q: 'Do you meet clients in person?', a: `Yes. Our office is at ${addrLine}, and we are happy to visit you anywhere in Colchester. Many clients also prefer phone, video calls or WhatsApp, and we work just as well that way.` },
   { q: 'Can you build location pages for my own business?', a: 'Yes. We build location pages like these for trades and service businesses, each with genuine local detail, its own photo and the right schema markup, so you rank in more places without thin, copied pages.' },
 ];
+// Areas grouped by postcode district, for the "Postcodes we cover" card.
+const postcodes = Object.entries(
+  areas.reduce<Record<string, typeof areas>>((acc, a) => ((acc[a.postcode] ||= []).push(a), acc), {})
+).sort(([x], [y]) => x.localeCompare(y));
 const schema = [
   {
     '@type': 'ItemList',
@@ -54,7 +57,12 @@ const schema = [
       <p>That means the right words on your pages, a Google Business Profile set up for your exact area, LocalBusiness schema with your address and service area, and fast pages that work on a phone at the bus stop or on the beach. It also means real local detail, from Castle Park to Highwoods Country Park and the River Colne, rather than a template with the town name swapped in.</p>
       <p>We are based in Greenstead, CO4, and work with businesses from CO1 to CO7. Every project starts with a free consultation and a fixed quote, and you own everything we build.</p>
     </div>
-    <FactsCard />
+    <aside class="facts reveal" aria-labelledby="pc-title">
+      <p class="facts-title" id="pc-title">Postcodes we cover</p>
+      <dl class="facts-list">
+        {postcodes.map(([pc, list]) => <div><dt>{pc}</dt><dd>{list.map((x, i) => <Fragment>{i > 0 && ', '}<a class="text-link" href={aUrl(x)}>{x.name}</a></Fragment>)}</dd></div>)}
+      </dl>
+    </aside>
   </div>
 </section>
 

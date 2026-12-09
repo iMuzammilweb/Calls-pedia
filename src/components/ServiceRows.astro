@@ -2,14 +2,14 @@
 // Homepage service categories as stacking rows (main.js `[data-stack]`).
 import Icon from './Icon.astro';
 import Photo from './Photo.astro';
-import { categories, services, sUrl, CAT_LONG, CAT_SHORT, CAT_PHOTO } from '../lib/utils';
+import { categories, services, sUrl, CAT_HOME, CAT_SHORT, CAT_PHOTO } from '../lib/utils';
 ---
 <div class="svc-rows">{categories.map((c, i) => (
   <article class="svc-row" style={`--i:${i}`} data-stack>
     <div>
       <div class="svc-row-head"><p class="svc-num">0{i + 1}</p><h3 class="svc-row-title"><a href={`/services/#${c.id}`}>{c.name}</a></h3></div>
       <ul class="tags">{services.filter((s) => s.cat === c.id).map((s) => <li><a class="tag" href={sUrl(s)}>{s.name}</a></li>)}</ul>
-      <p class="svc-row-text">{CAT_LONG[c.id]}</p>
+      <p class="svc-row-text">{CAT_HOME[c.id]}</p>
       <a class="link-arrow" href={`/services/#${c.id}`}>Explore {CAT_SHORT[c.id]} services <Icon name="arrowUR" /></a>
     </div>
     <Photo name={CAT_PHOTO[c.id][0]} alt={CAT_PHOTO[c.id][1]} />

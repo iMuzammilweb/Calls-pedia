@@ -37,6 +37,7 @@ npm run preview   # preview the built /dist folder
 - Area pages: `src/data/areas.ts` holds the 18 areas (copy, postcode, landmarks, FAQs, nearby areas). It builds `/areas/` plus one page per area, e.g. `/areas/lexden/`. The same list drives the area chips, the footer links and the schema's `areaServed`. To add an area, copy an entry, write genuine local copy and add `area-<slug>.webp` and `area-<slug>-md.webp` to `public/assets/img/photos/`.
 - Area photos come from Wikimedia Commons under Creative Commons licences, which require a credit. The credits (in `credits` in `areas.ts`) are listed on `/photo-credits/`, linked from the footer. Keep that page and its footer link while these photos are in use.
 - Writing style: the copy avoids dashes and hyphens mid sentence, the word "whether" and filler words. Keep new text in the same style.
+- No duplicate content: each page has its own copy. Shared sections (process steps, testimonials, the "Proudly local" block, the facts card) appear on the homepage only. Area pages take their service text from `src/data/area-services.ts`, and each service page shows its own example project (`SERVICE_PROJECT` in `src/lib/utils.ts`). When you add an area or service, write new text for it instead of copying another one.
 - AI search (AEO/GEO): every build writes `llms.txt` (a plain text summary for AI assistants) and a `robots.txt` that lets the main AI crawlers in.
 - `legacy/` holds the old zero dependency generator (`build.js`). Nothing uses it any more, so you can delete it.
 

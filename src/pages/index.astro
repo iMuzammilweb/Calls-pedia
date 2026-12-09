@@ -126,7 +126,7 @@ const statement =
 <section class="section s-light" aria-labelledby="blog-title">
   <div class="container">
     <SecHead lbl="Insights" title='Latest from <span class="muted">the blog</span>' id="blog-title"><Btn slot="action" href="/blog/" label="View all articles" cls="btn-dark" /></SecHead>
-    <div class="post-grid">{posts.slice(0, 3).map((p, i) => <PostCard p={p} i={i} />)}</div>
+    <div class="post-grid">{posts.slice(0, 3).map((p, i) => <PostCard p={p} i={i} compact />)}</div>
   </div>
 </section>
 

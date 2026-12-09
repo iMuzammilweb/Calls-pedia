@@ -1,13 +1,13 @@
 ---
+// Service card. compact drops the summary line (used for "Related services", so the same text is not repeated on every page).
 import Icon from './Icon.astro';
 import { sUrl, type Service } from '../lib/utils';
-interface Props { s: Service; i?: number }
-const { s, i = 0 } = Astro.props;
+interface Props { s: Service; i?: number; compact?: boolean }
+const { s, i = 0, compact = false } = Astro.props;
 ---
-<article class="card hov svc-card reveal" style={`--d:${(i % 3) * 0.08}s`}>
+<article class={`card hov svc-card${compact ? ' svc-card-compact' : ''} reveal`} style={`--d:${(i % 3) * 0.08}s`}>
   <span class="ic"><Icon name={s.icon} /></span>
   <h3><a href={sUrl(s)} class="stretched">{s.name}</a></h3>
-  <p>{s.short}</p>
-  <ul class="mini-checks">{s.included.slice(0, 3).map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+  {!compact && <p>{s.short}</p>}
   <div class="card-foot"><span>Learn more</span><span class="arrow-circ"><Icon name="arrowUR" /></span></div>
 </article>

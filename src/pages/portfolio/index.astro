@@ -3,8 +3,6 @@ import Base from '../../layouts/Base.astro';
 import Btn from '../../components/Btn.astro';
 import PageHero from '../../components/PageHero.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
-import Testimonials from '../../components/Testimonials.astro';
-import ProcessSection from '../../components/ProcessSection.astro';
 import { projects, projectCats, abs } from '../../lib/utils';
 import { breadcrumbSchema } from '../../lib/schema';
 
@@ -52,6 +50,4 @@ const schema = [
     <p class="empty-note" data-empty hidden>More projects in this category coming soon, <a class="text-link" href="/contact/">ask us for examples</a>.</p>
   </div>
 </section>
-<Testimonials />
-<ProcessSection />
 </Base>

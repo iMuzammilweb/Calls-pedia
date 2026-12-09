@@ -68,6 +68,13 @@ export const CAT_LONG: Record<string, string> = {
   seo: 'We help Colchester businesses climb Google and Google Maps with local SEO, technical fixes, on page optimisation and a fully optimised Google Business Profile.',
   marketing: 'Joined up campaigns across Google Ads, Facebook, Instagram and social media, planned around your goals, tracked properly and reported in plain English.',
 };
+// Shorter, different category copy for the homepage rows (the services page uses CAT_LONG), so the two pages do not repeat each other.
+export const CAT_HOME: Record<string, string> = {
+  web: 'Your website is often the first thing a Colchester customer sees. We design it to look established, load fast on a phone and turn visits into calls, bookings and enquiries.',
+  ecom: 'Sell from your own online shop, Shopify, WooCommerce, eBay or Etsy. We set up the store, payments and delivery options, and keep stock in step across every channel.',
+  seo: 'Show up when people in Colchester search Google and Google Maps for what you do. We fix the technical side, write pages that rank and keep your Google Business Profile active.',
+  marketing: 'Paid ads and social media that reach the right people around Colchester. Every campaign has a clear budget, proper tracking and a monthly report in plain English.',
+};
 export const CAT_SHORT: Record<string, string> = { web: 'web design', ecom: 'ecommerce', seo: 'SEO', marketing: 'marketing' };
 
 export const POST_PHOTO: Record<string, [string, string]> = {
@@ -92,6 +99,24 @@ export const mainProcess: Step[] = [
   { t: 'Design & build', d: 'We design, build and test everything, keeping you updated at every step.' },
   { t: 'Launch & grow', d: 'We go live, track results and keep improving to grow your revenue.' },
 ];
+
+/** One real portfolio project shown on each service page (a different one per service). */
+export const SERVICE_PROJECT: Record<string, string> = {
+  'website-design-development': 'grand-city-tour',
+  'wordpress-development': 'tax-return-filers',
+  'website-maintenance-support': 'wanvora-wealth',
+  'ecommerce-website-design': 'eleva-healthcare',
+  'shopify-woocommerce-development': 'greenchip-it',
+  'ebay-store-setup': 'dr-anam',
+  'etsy-shop-setup': 'daily-hairstyle',
+  'local-seo': 'aces-vinyl-decking',
+  'technical-on-page-seo': 'long-reach-tree',
+  'google-business-profile': 'cape-boat-works',
+  'digital-marketing': 'menus-mania',
+  'social-media-marketing': 'ridepixel',
+  'google-facebook-ads': 'jubilee-heights',
+};
+export const projectFor = (serviceSlug: string) => projects.find((p) => p.slug === SERVICE_PROJECT[serviceSlug]) || projects[0];
 
 export const areaTitle = (a: Area) => `Web Design ${a.name}${/Colchester/.test(a.name) ? '' : ', Colchester'} | CallsPedia`;
 

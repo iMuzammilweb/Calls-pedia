@@ -8,11 +8,10 @@ import Photo from '../../components/Photo.astro';
 import PageHero from '../../components/PageHero.astro';
 import HeroCard from '../../components/HeroCard.astro';
 import SecHead from '../../components/SecHead.astro';
-import SvcCard from '../../components/SvcCard.astro';
 import AreaCard from '../../components/AreaCard.astro';
-import ProcessSection from '../../components/ProcessSection.astro';
 import FaqSection from '../../components/FaqSection.astro';
-import { site, areas, bySlug, areaBySlug, aUrl, sUrl, abs, tel, mailto, addrLine, areaTitle, type Area, type Faq } from '../../lib/utils';
+import { site, areas, bySlug, areaBySlug, aUrl, sUrl, abs, tel, areaTitle, type Area, type Faq } from '../../lib/utils';
+import { areaServiceNotes } from '../../data/area-services';
 import { breadcrumbSchema, faqSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -23,15 +22,14 @@ const { a } = Astro.props;
 const url = aUrl(a);
 const svc = a.services.map((s) => bySlug[s]).filter(Boolean);
 const near = a.nearby.map((s) => areaBySlug[s]).filter(Boolean);
+const notes = areaServiceNotes[a.slug] || {};
+const list = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : xs[0] || '');
+// The area's own FAQs, plus one built from its landmarks and neighbours (so it differs on every page).
 const faqs: Faq[] = [
   ...a.faqs,
   {
     q: `Do you work with businesses in ${a.name}?`,
-    a: `Yes. CallsPedia is based at ${addrLine}, and we work with businesses across ${a.name} (${a.postcode}) and the rest of Colchester. We can meet in person or talk by phone, video call or WhatsApp.`,
-  },
-  {
-    q: `How much does a website cost for a ${a.name} business?`,
-    a: 'Every project gets a clear, fixed quote after a free consultation. A small brochure website costs much less than a custom online shop, and you own the finished website, domain and content with no long term contract.',
+    a: `Yes. We work with businesses around ${list(a.landmarks.slice(0, 2))}, and in nearby ${list(near.map((n) => n.name))}. Our office is in Greenstead, CO4, so we can meet you in ${a.name} or talk by phone, video call or WhatsApp.`,
   },
 ];
 const img = `/assets/img/photos/${a.photo}.webp`;
@@ -88,8 +86,8 @@ const schema = [
         <div><dt>Postcode</dt><dd>{a.postcode}</dd></div>
         <div><dt>Landmarks</dt><dd>{a.landmarks.join(', ')}</dd></div>
         <div><dt>We help</dt><dd>{a.who.slice(0, 3).map((x, i) => <Fragment>{i > 0 && <br />}{x}</Fragment>)}</dd></div>
-        <div><dt>Our office</dt><dd>{addrLine}</dd></div>
-        <div><dt>Contact</dt><dd><a href={tel}>{site.phone}</a><br /><a href={mailto}>{site.email}</a></dd></div>
+        <div><dt>Popular services</dt><dd>{svc.map((s, i) => <Fragment>{i > 0 && <br />}<a class="text-link" href={sUrl(s)}>{s.name}</a></Fragment>)}</dd></div>
+        <div><dt>Nearby</dt><dd>{near.map((n, i) => <Fragment>{i > 0 && ', '}<a class="text-link" href={aUrl(n)}>{n.name}</a></Fragment>)}</dd></div>
       </dl>
     </aside>
   </div>
@@ -97,10 +95,17 @@ const schema = [
 
 <section class="section s-dark" aria-labelledby="svc-title">
   <div class="container">
-    <SecHead lbl="Services" title={`Our services in <span class="muted">${a.name}</span>`} id="svc-title" text={`The services ${a.name} businesses ask us for most. Every one is also available on its own or as part of a joined up plan.`}>
+    <SecHead lbl="Services" title={`Our services in <span class="muted">${a.name}</span>`} id="svc-title">
       <Btn slot="action" href="/services/" label="All services" cls="btn-glass" />
     </SecHead>
-    <div class="grid-3">{svc.map((s, i) => <SvcCard s={s} i={i} />)}</div>
+    <div class="grid-3">{svc.map((s, i) => (
+      <article class="card hov svc-card reveal" style={`--d:${(i % 3) * 0.08}s`}>
+        <span class="ic"><Icon name={s.icon} /></span>
+        <h3><a href={sUrl(s)} class="stretched">{s.name} <span class="sr-only">in {a.name}</span></a></h3>
+        <p>{notes[s.slug] || s.short}</p>
+        <div class="card-foot"><span>Learn more</span><span class="arrow-circ"><Icon name="arrowUR" /></span></div>
+      </article>
+    ))}</div>
   </div>
 </section>
 
@@ -117,14 +122,12 @@ const schema = [
   </div>
 </section>
 
-<ProcessSection />
-
 <FaqSection faqs={faqs} title={`${a.name} <span class="muted">FAQs</span>`} cls="s-dark" text={`Common questions from businesses in ${a.name} about websites, Google and local marketing.`} />
 
 <section class="section s-light" aria-labelledby="near-title">
   <div class="container">
     <SecHead lbl="Nearby" title={`Areas near <span class="muted">${a.name}</span>`} id="near-title"><Btn slot="action" href="/areas/" label="All areas" cls="btn-outline" /></SecHead>
-    <div class="area-grid">{near.map((n, i) => <AreaCard a={n} i={i} />)}</div>
+    <div class="area-grid">{near.map((n, i) => <AreaCard a={n} i={i} compact />)}</div>
   </div>
 </section>
 </Base>
