@@ -1,0 +1,18 @@
+---
+import SecHead from './SecHead.astro';
+import { mainProcess, type Step } from '../lib/utils';
+interface Props { steps?: Step[]; title?: string; lbl?: string; cls?: string; text?: string }
+const {
+  steps = mainProcess,
+  title = 'A simple, <span class="muted">proven process</span>',
+  lbl = 'How we work',
+  cls = 's-dark2',
+  text = 'From first conversation to launch day and beyond. You always know exactly what happens next.',
+} = Astro.props;
+---
+<section class={`section ${cls}`} aria-labelledby="process-title">
+  <div class="container">
+    <SecHead lbl={lbl} title={title} id="process-title" text={text} />
+    <ol class="steps">{steps.map((s, i) => <li class="step reveal" style={`--d:${i * 0.08}s`}><span class="step-num">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+  </div>
+</section>

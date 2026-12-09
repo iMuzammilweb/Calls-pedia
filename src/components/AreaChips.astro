@@ -1,0 +1,8 @@
+---
+// Area chips that link to each area page.
+import Icon from './Icon.astro';
+import { areas, aUrl, type Area } from '../lib/utils';
+interface Props { list?: Area[]; label?: string }
+const { list = areas, label = 'Areas we serve around Colchester' } = Astro.props;
+---
+<ul class="areas" aria-label={label}>{list.map((a) => <li><a href={aUrl(a)}><Icon name="pin" />{a.name}</a></li>)}</ul>

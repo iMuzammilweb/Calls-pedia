@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import { aUrl, type Area } from '../lib/utils';
+interface Props { a: Area; i?: number }
+const { a, i = 0 } = Astro.props;
+---
+<article class="area-card reveal" style={`--d:${(i % 4) * 0.06}s`}>
+  <Photo name={a.photo} alt={a.alt} gl={false} pin tag={a.postcode} sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 25vw" />
+  <h3><a href={aUrl(a)} class="stretched">{a.name}</a></h3>
+  <p>{a.short}</p>
+  <span class="link-arrow">Web design in {a.name} <Icon name="arrowUR" /></span>
+</article>

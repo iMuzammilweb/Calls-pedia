@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Btn from '../../components/Btn.astro';
+import WaBtn from '../../components/WaBtn.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import PostCard from '../../components/PostCard.astro';
+import { posts, bySlug, sUrl, abs, fmtDate, postPhotoName, type Post } from '../../lib/utils';
+import { breadcrumbSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return posts.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+interface Props { p: Post }
+const { p } = Astro.props;
+const url = `/blog/${p.slug}/`;
+const others = posts.filter((x) => x.slug !== p.slug).slice(0, 3);
+const img = `/assets/img/photos/${postPhotoName(p)}.webp`;
+const schema = [
+  {
+    '@type': 'BlogPosting',
+    headline: p.title,
+    description: p.description,
+    datePublished: p.date,
+    dateModified: p.date,
+    mainEntityOfPage: abs(url),
+    image: abs(img),
+    inLanguage: 'en-GB',
+    author: { '@type': 'Organization', name: 'CallsPedia', url: abs('/') },
+    publisher: { '@id': abs('/#business') },
+  },
+  breadcrumbSchema([{ name: 'Blog', url: '/blog/' }, { name: p.title, url }]),
+];
+---
+<Base title={p.metaTitle} description={p.description} image={img} ogType="article" schema={schema}>
+<PageHero crumbs={[{ name: 'Blog', url: '/blog/' }, { name: p.title }]} eyebrow={p.category} title={p.title} lead={p.excerpt} photo={postPhotoName(p)}>
+  <p slot="extra" class="post-head-meta"><span><Icon name="user" />CallsPedia Team</span><span><Icon name="calendar" /><time datetime={p.date}>{fmtDate(p.date)}</time></span><span><Icon name="clock" />{p.readTime} min read</span></p>
+</PageHero>
+<section class="section s-light">
+  <div class="container article-layout">
+    <article class="prose" set:html={p.body} />
+    <aside class="sidebar">
+      <div class="card side-card dark">
+        <p class="side-title">Need a hand with this?</p>
+        <p>Talk to our Colchester team for honest advice and a free, no obligation quote.</p>
+        <Btn href="/contact/" label="Get a free quote" cls="btn-primary btn-block" />
+        <WaBtn cls="btn-block" />
+      </div>
+      <div class="card side-card">
+        <p class="side-title">Related services</p>
+        <ul class="side-links">{p.related.map((slug) => <li><a href={sUrl(bySlug[slug])}>{bySlug[slug].name}<Icon name="arrowUR" /></a></li>)}<li><a href="/services/">All services<Icon name="arrowUR" /></a></li></ul>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section s-dark2" aria-labelledby="more-title">
+  <div class="container">
+    <SecHead lbl="Keep reading" title='More from <span class="muted">the blog</span>' id="more-title" />
+    <div class="post-grid">{others.map((x, i) => <PostCard p={x} i={i} />)}</div>
+  </div>
+</section>
+</Base>

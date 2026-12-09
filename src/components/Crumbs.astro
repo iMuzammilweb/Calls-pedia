@@ -1,0 +1,6 @@
+---
+import type { Crumb } from '../lib/utils';
+interface Props { crumbs: Crumb[] }
+const all: Crumb[] = [{ name: 'Home', url: '/' }, ...Astro.props.crumbs];
+---
+<nav class="crumbs" aria-label="Breadcrumb"><ol>{all.map((c, i) => (i === all.length - 1 ? <li aria-current="page">{c.name}</li> : <li><a href={c.url}>{c.name}</a></li>))}</ol></nav>

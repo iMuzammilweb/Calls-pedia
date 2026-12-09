@@ -1,0 +1,7 @@
+---
+// Pill button with a circular arrow icon (the signature CTA style).
+import Icon from './Icon.astro';
+interface Props { href: string; label: string; cls?: string; ic?: string | false }
+const { href, label, cls = 'btn-primary', ic = 'arrowUR' } = Astro.props;
+---
+<a class={`btn ${cls}${ic ? '' : ' no-ic'}`} href={href}><span>{label}</span>{ic && <span class="btn-ic"><Icon name={ic} /></span>}</a>

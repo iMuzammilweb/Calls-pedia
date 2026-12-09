@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Btn from '../components/Btn.astro';
+import HeroMedia from '../components/HeroMedia.astro';
+---
+<Base title="Page Not Found | CallsPedia" description="Page not found." path="/404.html" noindex>
+<section class="page-hero grain thanks" data-hero>
+  <HeroMedia />
+  <div class="container page-hero-in center">
+    <p class="big-404">404</p>
+    <h1 class="page-title">Sorry, we can't find that page</h1>
+    <p class="lead">The page may have moved or no longer exists. Try one of these instead:</p>
+    <div class="hero-actions center"><Btn href="/" label="Go to homepage" /><Btn href="/services/" label="View our services" cls="btn-glass" /></div>
+  </div>
+</section>
+</Base>

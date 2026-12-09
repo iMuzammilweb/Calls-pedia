@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import Label from './Label.astro';
+import type { Faq } from '../lib/utils';
+interface Props { faqs: Faq[]; title?: string; cls?: string; lbl?: string; text?: string }
+const { faqs, title = 'Questions? <span class="muted">Answers.</span>', cls = 's-dark2', lbl = 'FAQs', text = "Can't find what you're looking for? Our team is happy to help." } = Astro.props;
+---
+<section class={`section ${cls}`} aria-labelledby="faq-title">
+  <div class="container sec-grid">
+    <div class="faq-side reveal">
+      <Label text={lbl} />
+      <h2 id="faq-title" set:html={title} />
+      <p>{text}</p>
+      <Btn href="/contact/" label="Ask a question" cls="btn-outline btn-sm" />
+    </div>
+    <div class="reveal"><div class="faq">{faqs.map((f, i) => <details open={i === 0}><summary>{f.q}<span class="plus"><Icon name="plus" /></span></summary><div class="ans"><p>{f.a}</p></div></details>)}</div></div>
+  </div>
+</section>

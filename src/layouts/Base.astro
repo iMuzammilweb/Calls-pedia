@@ -1,0 +1,78 @@
+---
+// Page shell: full SEO head (canonical, Open Graph, geo meta, JSON-LD graph), header, footer and site script.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, abs, json, THEME } from '../lib/utils';
+import { businessSchema, websiteSchema } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  noindex?: boolean;
+  ogType?: string;
+  image?: string;
+  /** Canonical path; defaults to the current URL. */
+  path?: string;
+}
+const { title, description, schema = [], noindex = false, ogType = 'website', image = '/assets/img/og-image.png', path = Astro.url.pathname } = Astro.props;
+const canonical = abs(path);
+const webPage = {
+  '@type': 'WebPage',
+  '@id': canonical + '#webpage',
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'en-GB',
+  isPartOf: { '@id': abs('/#website') },
+  about: { '@id': abs('/#business') },
+  primaryImageOfPage: abs(image),
+  speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.lead'] },
+};
+const graph = { '@context': 'https://schema.org', '@graph': [businessSchema, websiteSchema, ...(noindex ? [] : [webPage]), ...schema] };
+---
+<!DOCTYPE html>
+<html lang="en-GB" data-theme={THEME} data-default-theme={THEME}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+<meta name="theme-color" content="#101114" />
+<meta name="geo.region" content="GB-ESS" />
+<meta name="geo.placename" content="Colchester" />
+<meta name="geo.position" content={`${site.geo.latitude};${site.geo.longitude}`} />
+<meta name="ICBM" content={`${site.geo.latitude}, ${site.geo.longitude}`} />
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content="CallsPedia" />
+<meta property="og:locale" content="en_GB" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={abs('/assets/img/og-image.png')} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="CallsPedia, web design and SEO agency in Colchester" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM friendly summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" />
+<script is:inline>(function(d){d.classList.add('js');try{var q=new URLSearchParams(location.search).get('theme');if(q==='reset'){sessionStorage.removeItem('cp-theme')}else if(/^(blue|orange|lime|violet)$/.test(q||'')){sessionStorage.setItem('cp-theme',q)}var t=sessionStorage.getItem('cp-theme');if(t)d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>
+<script type="application/ld+json" set:html={json(graph)} />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<Header current={path} />
+<main id="main">
+<slot />
+</main>
+<Footer />
+<script src="../scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Btn from '../../components/Btn.astro';
+import WaBtn from '../../components/WaBtn.astro';
+import Label from '../../components/Label.astro';
+import Photo from '../../components/Photo.astro';
+import PageHero from '../../components/PageHero.astro';
+import HeroCard from '../../components/HeroCard.astro';
+import SecHead from '../../components/SecHead.astro';
+import SvcCard from '../../components/SvcCard.astro';
+import AreaCard from '../../components/AreaCard.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { site, areas, bySlug, areaBySlug, aUrl, sUrl, abs, tel, mailto, addrLine, areaTitle, type Area, type Faq } from '../../lib/utils';
+import { breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return areas.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+interface Props { a: Area }
+const { a } = Astro.props;
+const url = aUrl(a);
+const svc = a.services.map((s) => bySlug[s]).filter(Boolean);
+const near = a.nearby.map((s) => areaBySlug[s]).filter(Boolean);
+const faqs: Faq[] = [
+  ...a.faqs,
+  {
+    q: `Do you work with businesses in ${a.name}?`,
+    a: `Yes. CallsPedia is based at ${addrLine}, and we work with businesses across ${a.name} (${a.postcode}) and the rest of Colchester. We can meet in person or talk by phone, video call or WhatsApp.`,
+  },
+  {
+    q: `How much does a website cost for a ${a.name} business?`,
+    a: 'Every project gets a clear, fixed quote after a free consultation. A small brochure website costs much less than a custom online shop, and you own the finished website, domain and content with no long term contract.',
+  },
+];
+const img = `/assets/img/photos/${a.photo}.webp`;
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': abs(url) + '#service',
+    name: `Web design and local SEO in ${a.name}`,
+    serviceType: 'Web design',
+    description: a.description,
+    url: abs(url),
+    provider: { '@id': abs('/#business') },
+    areaServed: {
+      '@type': 'Place',
+      name: `${a.name}, Colchester`,
+      address: { '@type': 'PostalAddress', addressLocality: a.name, addressRegion: 'Essex', postalCode: a.postcode, addressCountry: 'GB' },
+      containedInPlace: { '@type': 'City', name: 'Colchester', sameAs: 'https://en.wikipedia.org/wiki/Colchester' },
+    },
+    image: abs(img),
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `Services in ${a.name}`,
+      itemListElement: svc.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: abs(sUrl(s)) } })),
+    },
+  },
+  breadcrumbSchema([{ name: 'Areas', url: '/areas/' }, { name: a.name, url }]),
+  faqSchema(faqs),
+];
+---
+<Base title={areaTitle(a)} description={a.description} image={img} schema={schema}>
+<PageHero
+  crumbs={[{ name: 'Areas', url: '/areas/' }, { name: a.name }]}
+  eyebrow={`Areas we serve &middot; ${a.postcode}`}
+  title={`Web design in <span class="hl">${a.name}</span>`}
+  lead={a.lead}
+  photo={a.photo}
+  credit={a.photo}
+>
+  <Fragment slot="actions"><Btn href="/contact/" label="Get a free quote" /><WaBtn msg={`Hi CallsPedia, I run a business in ${a.name} and would like to talk about a website.`} /></Fragment>
+  <HeroCard slot="aside" title={`Free website review for ${a.name} businesses`} items={['Free, no obligation consultation', 'Fixed price quote up front', 'Local team in Greenstead, CO4', 'You own your website']} />
+</PageHero>
+
+<section class="section s-light seo-sec" aria-labelledby="ov-title">
+  <div class="container seo-grid">
+    <div class="seo-copy reveal">
+      <Label text={`Web design ${a.name}`} />
+      <h2 id="ov-title">A web design agency for <span class="muted">{a.name} businesses</span></h2>
+      {a.intro.map((p) => <p>{p}</p>)}
+      <div class="inline-actions"><Btn href="/contact/" label="Book a free consultation" cls="btn-dark" /><a class="link-arrow" href={tel}><Icon name="phone" /> {site.phone}</a></div>
+    </div>
+    <aside class="facts reveal" aria-label={`${a.name} at a glance`}>
+      <p class="facts-title">{a.name} at a glance</p>
+      <dl class="facts-list">
+        <div><dt>Area</dt><dd>{a.name}, Colchester</dd></div>
+        <div><dt>Postcode</dt><dd>{a.postcode}</dd></div>
+        <div><dt>Landmarks</dt><dd>{a.landmarks.join(', ')}</dd></div>
+        <div><dt>We help</dt><dd>{a.who.slice(0, 3).map((x, i) => <Fragment>{i > 0 && <br />}{x}</Fragment>)}</dd></div>
+        <div><dt>Our office</dt><dd>{addrLine}</dd></div>
+        <div><dt>Contact</dt><dd><a href={tel}>{site.phone}</a><br /><a href={mailto}>{site.email}</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section s-dark" aria-labelledby="svc-title">
+  <div class="container">
+    <SecHead lbl="Services" title={`Our services in <span class="muted">${a.name}</span>`} id="svc-title" text={`The services ${a.name} businesses ask us for most. Every one is also available on its own or as part of a joined up plan.`}>
+      <Btn slot="action" href="/services/" label="All services" cls="btn-glass" />
+    </SecHead>
+    <div class="grid-3">{svc.map((s, i) => <SvcCard s={s} i={i} />)}</div>
+  </div>
+</section>
+
+<section class="section s-light" aria-labelledby="local-title">
+  <div class="container area-local">
+    <div class="area-local-media reveal"><Photo name={a.photo} alt={a.alt} cls="area-photo" pin tag={a.name} /></div>
+    <div class="reveal">
+      <Label text="Local SEO" />
+      <h2 id="local-title">Local SEO for <span class="muted">{a.name}</span></h2>
+      <div class="prose-lg">{a.local.map((p) => <p>{p}</p>)}</div>
+      <h3 class="area-who-title">Who we work with in {a.name}</h3>
+      <ul class="checklist area-who">{a.who.map((x) => <li><span class="ck"><Icon name="check" /></span><span>{x}</span></li>)}</ul>
+    </div>
+  </div>
+</section>
+
+<ProcessSection />
+
+<FaqSection faqs={faqs} title={`${a.name} <span class="muted">FAQs</span>`} cls="s-dark" text={`Common questions from businesses in ${a.name} about websites, Google and local marketing.`} />
+
+<section class="section s-light" aria-labelledby="near-title">
+  <div class="container">
+    <SecHead lbl="Nearby" title={`Areas near <span class="muted">${a.name}</span>`} id="near-title"><Btn slot="action" href="/areas/" label="All areas" cls="btn-outline" /></SecHead>
+    <div class="area-grid">{near.map((n, i) => <AreaCard a={n} i={i} />)}</div>
+  </div>
+</section>
+</Base>

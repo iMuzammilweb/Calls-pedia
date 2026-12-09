@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { site, addrLine, tel, mailto } from '../../lib/utils';
+const updated = '8 December 2026';
+---
+<Base title="Privacy Policy | CallsPedia" description="How CallsPedia collects, uses and protects your personal information.">
+<PageHero crumbs={[{ name: 'Privacy Policy' }]} title="Privacy Policy" lead={`Last updated: ${updated}`} />
+<section class="section s-light">
+  <div class="container narrow prose">
+    <p>This privacy policy explains how CallsPedia (“we”, “us”, “our”) collects, uses and protects your personal information when you use this website or contact us. We are committed to handling your data in line with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.</p>
+    <h2>Who we are</h2>
+    <p>CallsPedia, {addrLine}, United Kingdom. Email: <a href={mailto}>{site.email}</a>. Phone: <a href={tel}>{site.phone}</a>.</p>
+    <h2>What information we collect</h2>
+    <ul>
+      <li><strong>Enquiry details</strong> you provide through our contact forms, by email, phone or WhatsApp, such as your name, email address, phone number, business name and message.</li>
+      <li><strong>Technical information</strong> such as your browser type and pages visited, if analytics tools are enabled on this website.</li>
+    </ul>
+    <h2>How we use your information</h2>
+    <ul>
+      <li>To respond to your enquiry and provide quotes.</li>
+      <li>To deliver services you have asked us to provide.</li>
+      <li>To keep records of our communications and meet our legal obligations.</li>
+    </ul>
+    <p>Our lawful bases are your consent (when you submit an enquiry), steps taken at your request before entering into a contract, and our legitimate interests in running our business. We will never sell your personal information.</p>
+    <h2>Third party services</h2>
+    <ul>
+      <li><strong>FormSubmit</strong>: processes contact form submissions and forwards them to our email inbox.</li>
+      <li><strong>Google Fonts</strong>: provides the typefaces used on this website.</li>
+      <li><strong>Google Maps</strong>: the map on our contact page is provided by Google and may set cookies when it loads.</li>
+      <li><strong>WhatsApp</strong>: if you message us on WhatsApp, your message is processed under WhatsApp’s own privacy policy.</li>
+    </ul>
+    <h2>How long we keep your data</h2>
+    <p>We keep enquiry information only for as long as necessary to respond and, where you become a client, for as long as required for our business and legal obligations.</p>
+    <h2>Your rights</h2>
+    <p>You have the right to access, correct or delete your personal data, to restrict or object to processing, and to withdraw consent at any time. To make a request, contact us at <a href={mailto}>{site.email}</a>. If you are unhappy with how we handle your data, you can complain to the Information Commissioner’s Office (ICO) at <a href="https://ico.org.uk" target="_blank" rel="noopener">ico.org.uk</a>.</p>
+    <h2>Changes to this policy</h2>
+    <p>We may update this policy from time to time. The latest version will always be available on this page.</p>
+  </div>
+</section>
+</Base>

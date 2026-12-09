@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import Btn from '../../components/Btn.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
+import { projects, projectCats, abs } from '../../lib/utils';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const filters = (
+  [
+    ['web', 'Website design'],
+    ['seo', 'SEO'],
+    ['ecom', 'Ecommerce'],
+  ] as const
+)
+  .map(([id, name]) => ({ id, name, n: projects.filter((p) => projectCats(p).includes(id)).length }))
+  .filter((f) => f.n);
+const schema = [
+  breadcrumbSchema([{ name: 'Portfolio', url: '/portfolio/' }]),
+  {
+    '@type': 'ItemList',
+    name: 'CallsPedia web design portfolio',
+    numberOfItems: projects.length,
+    itemListElement: projects.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: { '@type': 'CreativeWork', name: `${p.name} website`, url: p.url, about: p.industry, image: abs(`/assets/img/projects/${p.slug}.webp`), creator: { '@id': abs('/#business') } },
+    })),
+  },
+];
+---
+<Base title="Web Design Portfolio | CallsPedia Colchester" description={`See ${projects.length} live websites built by CallsPedia, a Colchester web design agency, WordPress, ecommerce and SEO projects for small businesses.`} schema={schema}>
+<PageHero
+  crumbs={[{ name: 'Portfolio' }]}
+  eyebrow="Portfolio"
+  title='Our web design <span class="hl">portfolio</span>'
+  lead={`${projects.length} live websites for spas, tradespeople, accountants, retailers and more, each one designed to look professional, load fast and turn visitors into enquiries. Click any project to visit the live site.`}
+  photo="portfolio-hero"
+>
+  <Btn slot="actions" href="/contact/" label="Start your project" />
+</PageHero>
+<section class="section s-black" aria-labelledby="pf-title">
+  <div class="container">
+    <h2 id="pf-title" class="sr-only">Projects</h2>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">All work <span>{projects.length}</span></button>
+      {filters.map((f) => <button class="filter" type="button" data-filter={f.id} aria-pressed="false">{f.name} <span>{f.n}</span></button>)}
+    </div>
+    <div class="proj-grid cols-3" data-portfolio>{projects.map((p, i) => <ProjectCard p={p} i={i} withSummary />)}</div>
+    <p class="empty-note" data-empty hidden>More projects in this category coming soon, <a class="text-link" href="/contact/">ask us for examples</a>.</p>
+  </div>
+</section>
+<Testimonials />
+<ProcessSection />
+</Base>

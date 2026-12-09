@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import { projectCats, type Project } from '../lib/utils';
+interface Props { p: Project; i?: number; withSummary?: boolean }
+const { p, i = 0, withSummary = false } = Astro.props;
+---
+<article class="proj-card reveal" data-cats={projectCats(p).join(' ')} style={`--d:${(i % 3) * 0.08}s`}>
+  <a class="proj-media" href={p.url} target="_blank" rel="noopener" aria-label={`Visit the ${p.name} website (opens in a new tab)`}>
+    <img src={`/assets/img/projects/${p.slug}.webp`} width="1120" height="630" loading="lazy" decoding="async" alt={`Homepage of the ${p.name} website`} />
+    <span class="proj-visit">Visit site <Icon name="arrowUR" /></span>
+  </a>
+  <div class="proj-info">
+    <div class="proj-top"><h3>{p.name}</h3><span><Icon name="pin" />{p.location}</span></div>
+    <p class="proj-industry">{p.industry}</p>
+    {withSummary && <p class="proj-summary">{p.summary}</p>}
+    <ul class="tags">{p.services.map((t) => <li><span class="tag">{t}</span></li>)}</ul>
+  </div>
+</article>

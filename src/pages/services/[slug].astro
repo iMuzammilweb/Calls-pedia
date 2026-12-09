@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Btn from '../../components/Btn.astro';
+import WaBtn from '../../components/WaBtn.astro';
+import Label from '../../components/Label.astro';
+import PageHero from '../../components/PageHero.astro';
+import HeroCard from '../../components/HeroCard.astro';
+import SecHead from '../../components/SecHead.astro';
+import SvcCard from '../../components/SvcCard.astro';
+import AreaChips from '../../components/AreaChips.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { testimonials } from '../../data/portfolio';
+import { site, services, areas, bySlug, catOf, sUrl, abs, tel, CAT_PHOTO, type Service } from '../../lib/utils';
+import { breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+interface Props { s: Service }
+const { s } = Astro.props;
+const cat = catOf(s.cat);
+const url = sUrl(s);
+const img = `/assets/img/photos/${CAT_PHOTO[s.cat][0]}.webp`;
+const t = testimonials[({ web: 0, ecom: 2, seo: 1, marketing: 1 } as Record<string, number>)[s.cat] || 0];
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': abs(url) + '#service',
+    name: s.name,
+    serviceType: s.name,
+    description: s.description,
+    url: abs(url),
+    provider: { '@id': abs('/#business') },
+    areaServed: { '@type': 'City', name: 'Colchester', sameAs: 'https://en.wikipedia.org/wiki/Colchester' },
+    image: abs(img),
+  },
+  breadcrumbSchema([{ name: 'Services', url: '/services/' }, { name: s.name, url }]),
+  faqSchema(s.faqs),
+];
+---
+<Base title={s.title} description={s.description} image={img} schema={schema}>
+<PageHero crumbs={[{ name: 'Services', url: '/services/' }, { name: s.name }]} eyebrow={cat.name} title={s.h1} lead={s.lead} photo={CAT_PHOTO[s.cat][0]}>
+  <Fragment slot="actions"><Btn href={`/contact/?service=${s.slug}`} label="Get a free quote" /><WaBtn msg={`Hi CallsPedia, I'm interested in ${s.name}. Can we have a chat?`} /></Fragment>
+  <HeroCard slot="aside" title={`Get a free ${s.name} quote`} items={['Free, no obligation consultation', 'Clear, fixed pricing up front', 'Local team in Colchester', 'No long term contracts']} />
+</PageHero>
+
+<section class="section s-light" aria-labelledby="ov-title">
+  <div class="container split split-top">
+    <div class="reveal">
+      <Label text="Overview" />
+      <h2 id="ov-title">Why invest in <span class="muted">{s.name}?</span></h2>
+      <div class="prose-lg">{s.intro.map((p) => <p>{p}</p>)}</div>
+      <div class="inline-actions"><Btn href={`/contact/?service=${s.slug}`} label="Book a free consultation" cls="btn-dark" /><a class="link-arrow" href={tel}><Icon name="phone" /> {site.phone}</a></div>
+    </div>
+    <div class="included-card reveal">
+      <h3>What's included</h3>
+      <ul class="checklist">{s.included.map((x) => <li><span class="ck"><Icon name="check" /></span><span>{x}</span></li>)}</ul>
+      <p class="included-note">Every package is built around your business. We'll confirm exactly what's included in your fixed quote.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section s-dark" aria-labelledby="ben-title">
+  <div class="container">
+    <SecHead lbl="Benefits" title='What you get with <span class="muted">CallsPedia</span>' id="ben-title" />
+    <div class="grid-4">{s.benefits.map((b, i) => <div class="card hov reveal" style={`--d:${i * 0.07}s`}><span class="ic"><Icon name={b.icon} /></span><h3>{b.t}</h3><p>{b.d}</p></div>)}</div>
+  </div>
+</section>
+
+<ProcessSection steps={s.process} title='Our <span class="muted">process</span>' lbl="How it works" text={`A clear, step by step approach to your ${s.name} project, so you always know what's happening and what comes next.`} />
+
+<section class="section s-light" aria-labelledby="local-title">
+  <div class="container split">
+    <div class="reveal">
+      <Label text="Local expertise" />
+      <h2 id="local-title">{s.name} <span class="muted">in Colchester</span></h2>
+      <p class="prose-lg">{s.local}</p>
+      <AreaChips list={areas.slice(0, 10)} />
+    </div>
+    <figure class="card quote-card reveal">
+      <!-- SAMPLE TESTIMONIAL: replace with a genuine client review. -->
+      <Icon name="quote" class="big-q" />
+      <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>{t.quote}</blockquote>
+      <figcaption class="t-person"><span class="avatar">{t.name.charAt(0)}</span><span><b>{t.name}</b><span>{t.role}</span></span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<FaqSection faqs={s.faqs} title={`${s.name} <span class="muted">FAQs</span>`} cls="s-dark" />
+
+<section class="section s-dark2" aria-labelledby="rel-title">
+  <div class="container">
+    <SecHead lbl="Explore more" title='Related <span class="muted">services</span>' id="rel-title"><Btn slot="action" href="/services/" label="All services" cls="btn-glass" /></SecHead>
+    <div class="grid-3">{s.related.map((slug, i) => <SvcCard s={bySlug[slug]} i={i} />)}</div>
+  </div>
+</section>
+</Base>

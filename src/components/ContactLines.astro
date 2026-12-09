@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+import { site, tel, mailto, wa, addrLine } from '../lib/utils';
+---
+<div class="contact-lines">
+  <a href={tel}><span><small>Call us</small><b>{site.phone}</b></span><span class="arrow-circ"><Icon name="arrowUR" /></span></a>
+  <a href={wa()} target="_blank" rel="noopener" class="wa"><span><small>WhatsApp</small><b>Message us instantly</b></span><span class="arrow-circ"><Icon name="arrowUR" /></span></a>
+  <a href={mailto}><span><small>Email</small><b>{site.email}</b></span><span class="arrow-circ"><Icon name="arrowUR" /></span></a>
+  <div><span><small>Visit</small><b>{addrLine}</b></span><span class="arrow-circ"><Icon name="pin" /></span></div>
+</div>

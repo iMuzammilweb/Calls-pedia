@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostCard from '../../components/PostCard.astro';
+import { posts } from '../../lib/utils';
+import { breadcrumbSchema } from '../../lib/schema';
+const [first, ...rest] = posts;
+---
+<Base title="Web Design & SEO Blog Colchester | CallsPedia" description="Web design, SEO, Google Business Profile, ecommerce and digital marketing tips for small businesses in Colchester, from the CallsPedia team." schema={[breadcrumbSchema([{ name: 'Blog', url: '/blog/' }])]}>
+<PageHero
+  crumbs={[{ name: 'Blog' }]}
+  eyebrow="Blog &amp; insights"
+  title='Web design &amp; SEO <span class="hl">advice</span>'
+  lead="Practical, jargon free guides on web design, SEO, ecommerce and marketing for Colchester businesses, written by the CallsPedia team."
+  photo="blog-hero"
+/>
+<section class="section s-light" aria-labelledby="posts-title">
+  <div class="container">
+    <h2 id="posts-title" class="sr-only">Latest articles</h2>
+    <div class="post-grid"><PostCard p={first} i={0} featured />{rest.map((p, i) => <PostCard p={p} i={i} />)}</div>
+  </div>
+</section>
+</Base>

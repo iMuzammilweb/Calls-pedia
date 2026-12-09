@@ -1,0 +1,18 @@
+---
+// Key facts in a scannable list, useful for visitors and for AI answer engines.
+import { site, addr, services, projects, tel, mailto } from '../lib/utils';
+const hours = site.hours.filter((h) => !/closed/i.test(h.time)).map((h) => `${h.days}, ${h.time.replace(/:00/g, '')}`);
+---
+<aside class="facts reveal" aria-labelledby="facts-title">
+  <p class="facts-title" id="facts-title">CallsPedia at a glance</p>
+  <dl class="facts-list">
+    <div><dt>What we do</dt><dd>Web design, ecommerce, SEO and digital marketing</dd></div>
+    <div><dt>Based in</dt><dd>{addr.street}, Greenstead, {addr.locality} {addr.postcode}</dd></div>
+    <div><dt>Who we help</dt><dd>Small and growing businesses in and around Colchester</dd></div>
+    <div><dt>Services</dt><dd><a class="text-link" href="/services/">{services.length} digital services</a></dd></div>
+    <div><dt>Portfolio</dt><dd><a class="text-link" href="/portfolio/">{projects.length} live websites</a></dd></div>
+    <div><dt>Contracts</dt><dd>None. You own your website</dd></div>
+    <div><dt>Contact</dt><dd><a href={tel}>{site.phone}</a><br /><a href={mailto}>{site.email}</a></dd></div>
+    <div><dt>Hours</dt><dd set:html={hours.join('<br>')} /></div>
+  </dl>
+</aside>

@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { sUrl, type Service } from '../lib/utils';
+interface Props { s: Service; i?: number }
+const { s, i = 0 } = Astro.props;
+---
+<article class="card hov svc-card reveal" style={`--d:${(i % 3) * 0.08}s`}>
+  <span class="ic"><Icon name={s.icon} /></span>
+  <h3><a href={sUrl(s)} class="stretched">{s.name}</a></h3>
+  <p>{s.short}</p>
+  <ul class="mini-checks">{s.included.slice(0, 3).map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+  <div class="card-foot"><span>Learn more</span><span class="arrow-circ"><Icon name="arrowUR" /></span></div>
+</article>

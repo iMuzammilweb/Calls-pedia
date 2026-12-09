@@ -1,0 +1,72 @@
+---
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import WaBtn from './WaBtn.astro';
+import Logo from './Logo.astro';
+import { site, categories, services, sUrl, tel, addrLine } from '../lib/utils';
+interface Props { current: string }
+const { current } = Astro.props;
+const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+const links = [
+  ['/areas/', 'Areas'],
+  ['/about/', 'About'],
+  ['/portfolio/', 'Portfolio'],
+  ['/blog/', 'Blog'],
+  ['/contact/', 'Contact'],
+];
+const inCat = (id: string) => services.filter((s) => s.cat === id);
+---
+<header class="header" data-header>
+  <div class="container header-in">
+    <Logo />
+    <nav class="nav" aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="/" aria-current={isActive('/') ? 'page' : undefined}>Home</a></li>
+        <li class="has-mega" data-mega>
+          <a href="/services/" class="mega-trigger" aria-current={current.startsWith('/services/') ? 'page' : undefined} aria-haspopup="true" aria-expanded="false">Services <Icon name="chevron" class="i i-chev" /></a>
+          <div class="mega"><div class="mega-in">
+            {categories.map((c) => <div class="mega-col"><p class="mega-title"><Icon name={c.icon} />{c.name}</p><ul>{inCat(c.id).map((s) => <li><a href={sUrl(s)}>{s.name}</a></li>)}</ul></div>)}
+            <div class="mega-cta">
+              <p class="mega-cta-title">Not sure where to start?</p>
+              <p>Book a free, no obligation consultation and we'll recommend the right mix for your business.</p>
+              <Btn href="/contact/" label="Free consultation" cls="btn-primary btn-sm" />
+            </div>
+          </div></div>
+        </li>
+        {links.map(([href, text]) => <li><a href={href} aria-current={isActive(href) ? 'page' : undefined}>{text}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href={tel}><Icon name="phone" />{site.phone}</a>
+      <Btn href="/contact/" label="Book a free call" cls="btn-glass btn-sm header-cta" />
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" data-burger><Icon name="menu" /></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mobile-nav" data-mnav aria-hidden="true">
+  <button class="mnav-overlay" type="button" tabindex="-1" aria-label="Close menu" data-mnav-close></button>
+  <div class="mnav-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="mnav-head"><Logo /><button class="icon-btn" type="button" aria-label="Close menu" data-mnav-close><Icon name="x" /></button></div>
+    <nav class="mnav-links" aria-label="Mobile">
+      <a href="/">Home</a>
+      <details>
+        <summary>Services <Icon name="chevron" /></summary>
+        <div class="mnav-sub">
+          <a href="/services/" class="mnav-all">All services <Icon name="arrow" /></a>
+          {categories.map((c) => <Fragment><p>{c.name}</p>{inCat(c.id).map((s) => <a href={sUrl(s)}>{s.name}</a>)}</Fragment>)}
+        </div>
+      </details>
+      <a href="/areas/">Areas we serve</a>
+      <a href="/about/">About</a>
+      <a href="/portfolio/">Portfolio</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <div class="mnav-cta">
+      <Btn href="/contact/" label="Get a free quote" cls="btn-primary btn-block" />
+      <WaBtn cls="btn-block" label="Chat on WhatsApp" />
+      <Btn href={tel} label={site.phone} cls="btn-glass btn-block" ic="phone" />
+    </div>
+    <p class="mnav-contact"><Icon name="mail" /> {site.email}<br /><Icon name="pin" /> {addrLine}</p>
+  </div>
+</div>

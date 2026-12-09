@@ -1,0 +1,13 @@
+---
+// Glass quote card shown beside the hero on service and area pages.
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import { site, tel } from '../lib/utils';
+interface Props { title: string; items: string[] }
+const { title, items } = Astro.props;
+---
+<aside class="glass hero-card" aria-label="Get a quote">
+  <p class="hero-card-title">{title}</p>
+  <ul class="hero-card-list">{items.map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+  <Btn href={tel} label={site.phone} cls="btn-primary btn-block" ic="phone" />
+</aside>

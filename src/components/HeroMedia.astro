@@ -1,0 +1,13 @@
+---
+// Full bleed hero photo with shade and WebGL ripple (main.js). photo is a name in /assets/img/photos, or 'hero'.
+interface Props { photo?: string; eager?: boolean }
+const { photo = 'hero', eager = true } = Astro.props;
+const isHero = photo === 'hero';
+const src = isHero ? '/assets/img/hero.jpg' : `/assets/img/photos/${photo}.webp`;
+const srcset = isHero ? '/assets/img/hero-1200.jpg 1200w, /assets/img/hero.jpg 2400w' : `/assets/img/photos/${photo}-md.webp 960w, /assets/img/photos/${photo}.webp 1800w`;
+---
+<div class="hero-media" aria-hidden="true" data-hero-media>
+  <img src={src} srcset={srcset} sizes="100vw" alt="" fetchpriority={eager ? 'high' : undefined} loading={eager ? undefined : 'lazy'} decoding="async" />
+  <div class="hero-gl" data-gl={src}></div>
+</div>
+<div class="hero-shade" aria-hidden="true"></div>

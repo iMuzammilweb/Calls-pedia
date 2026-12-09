@@ -1,0 +1,43 @@
+---
+// Internal page to compare colour themes. Not linked from the site and not indexed.
+import Base from '../../layouts/Base.astro';
+import Btn from '../../components/Btn.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import { THEMES, THEME } from '../../lib/utils';
+const shared = [
+  ['Background', '#101114'],
+  ['Secondary', '#191B20'],
+  ['Cards', '#242832'],
+  ['Footer', '#0B0C0F'],
+  ['Light sections', '#F0F2F5'],
+  ['Body text', '#B8BEC9'],
+  ['Borders', '#343944'],
+];
+const sw = (name: string, hex: string) => `<div class="sw"><i style="background:${hex}"></i><span>${name}<b>${hex}</b></span></div>`;
+---
+<Base title="Colour Options | CallsPedia" description="Compare colour palettes for the CallsPedia website." noindex>
+<PageHero
+  eyebrow="Design options"
+  title='Choose your <span class="hl">colour palette</span>'
+  lead="Every option uses your supplied dark backgrounds, text and border colours, only the accent changes. Preview any palette across the whole website, then set it in src/data/site.ts."
+/>
+<section class="section s-dark">
+  <div class="container">
+    <div class="palette-grid">{THEMES.map((t) => (
+      <div class={`card palette${t.id === THEME ? ' is-current' : ''}`} data-theme={t.id}>
+        <div class="palette-head"><div><h3>{t.name}</h3><p>{t.note}</p></div><span class="badge">{t.id === THEME ? 'Current' : `theme: '${t.id}'`}</span></div>
+        <div class="swatches" set:html={sw('Primary', t.primary) + sw('Hover', t.hover) + sw('Dark', t.dark) + sw('Button text', t.btnText)} />
+        <div class="palette-demo"><span class="orb"></span><p class="demo-title">Websites that <em>grow</em> your business</p><div class="demo-row"><Btn href="#" label="Get a free quote" cls="btn-primary btn-sm" /><span class="tag">Local SEO</span></div></div>
+        <div class="palette-actions"><Btn href={`/?theme=${t.id}`} label="Preview whole site" cls="btn-glass btn-sm" /><button class="btn btn-outline btn-sm no-ic" type="button" data-set-theme={t.id}>Apply to this page</button></div>
+      </div>
+    ))}</div>
+  </div>
+</section>
+<section class="section s-dark2">
+  <div class="container">
+    <SecHead lbl="Shared colours" title='Used by <span class="muted">every palette</span>' text="These come straight from your brand variables and stay the same whichever accent you choose." />
+    <div class="swatches shared-swatches" set:html={shared.map(([n, h]) => sw(n, h)).join('')} />
+  </div>
+</section>
+</Base>

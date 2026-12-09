@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Label from '../../components/Label.astro';
+import PageHero from '../../components/PageHero.astro';
+import SecHead from '../../components/SecHead.astro';
+import ContactLines from '../../components/ContactLines.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { site, addr, addrLine, abs, type Faq } from '../../lib/utils';
+import { breadcrumbSchema, faqSchema } from '../../lib/schema';
+
+const mapQ = encodeURIComponent(`${addr.street}, ${addr.locality} ${addr.postcode}, UK`);
+const contactFaqs: Faq[] = [
+  { q: 'How quickly will you reply?', a: 'We aim to respond to every enquiry within one working day, usually much sooner. For the fastest response, message us on WhatsApp or call during opening hours.' },
+  { q: 'Is the consultation really free?', a: "Yes. Your first consultation is completely free and there's no obligation. We'll give you honest advice even if you decide not to work with us." },
+  { q: 'Can we meet in person?', a: "Absolutely. We're happy to meet businesses in and around Colchester, and we also work by phone and video call if that's easier." },
+];
+const schema = [breadcrumbSchema([{ name: 'Contact', url: '/contact/' }]), { '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact CallsPedia', about: { '@id': abs('/#business') } }, faqSchema(contactFaqs)];
+---
+<Base title="Contact CallsPedia | Web Designer Colchester | Free Quote" description={`Contact CallsPedia in Colchester for a free website, SEO or marketing consultation. Call ${site.phone}, WhatsApp us or send an enquiry online.`} schema={schema}>
+<PageHero
+  crumbs={[{ name: 'Contact' }]}
+  eyebrow="Contact us"
+  title={`Let's talk about <span class="hl">your project</span>`}
+  lead="Need a new website, more customers from Google or help with your marketing? Our Colchester team is here to help. Get in touch for a free, no obligation consultation."
+  photo="contact-hero"
+/>
+<section class="section s-dark">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <Label text="Get in touch directly" />
+      <h2>Prefer to talk? <span class="muted">We'd love to hear from you.</span></h2>
+      <ContactLines />
+      <div class="hours-wrap">
+        <p class="side-title" style="margin-top:2.5rem"><Icon name="clock" /> Opening hours</p>
+        <ul class="hours">{site.hours.map((h) => <li><span>{h.days}</span><b>{h.time}</b></li>)}</ul>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <p class="form-title">Send us a message</p>
+      <p class="form-sub">Fill in the form and we'll be in touch to arrange your free consultation.</p>
+      <ContactForm id="contact" />
+    </div>
+  </div>
+</section>
+<section class="section s-light" aria-labelledby="map-title">
+  <div class="container">
+    <SecHead lbl="Find us" title='Based in <span class="muted">Colchester</span>' id="map-title" text={`${addrLine}, serving businesses across Colchester and the surrounding villages.`} />
+    <div class="map-wrap reveal"><iframe title="Map showing CallsPedia's location in Colchester" src={`https://www.google.com/maps?q=${mapQ}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+<FaqSection faqs={contactFaqs} title='Before you <span class="muted">get in touch</span>' />
+</Base>

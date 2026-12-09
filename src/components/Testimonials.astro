@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import SecHead from './SecHead.astro';
+import { testimonials } from '../data/portfolio';
+interface Props { cls?: string }
+const { cls = 's-light' } = Astro.props;
+---
+<section class={`section ${cls}`} aria-labelledby="t-title">
+  <div class="container">
+    <SecHead lbl="Testimonials" title='Kind words from <span class="muted">our clients</span>' id="t-title" />
+    <!-- SAMPLE TESTIMONIALS: replace with genuine client reviews in src/data/portfolio.ts before launch. -->
+    <div class="t-row reveal">
+      <div class="t-sum">
+        <Icon name="quote" class="big-q" />
+        <p>Trusted by small businesses in Colchester</p>
+        <div class="avatars" aria-hidden="true">{testimonials.map((t) => <span>{t.name.charAt(0)}</span>)}</div>
+        <Btn href="/portfolio/" label="See our work" cls="btn-outline btn-sm" />
+      </div>
+      {testimonials.map((t) => (
+        <figure class="t-card">
+          <div class="t-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“{t.quote}”</blockquote>
+          <figcaption class="t-person"><span class="avatar">{t.name.charAt(0)}</span><span><b>{t.name}</b><span>{t.role}</span></span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

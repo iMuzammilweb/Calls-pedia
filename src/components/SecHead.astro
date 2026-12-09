@@ -1,0 +1,7 @@
+---
+// Section heading: small label on the left, big heading on the right (editorial layout). Slot: action.
+import Label from './Label.astro';
+interface Props { lbl: string; title: string; text?: string; id?: string }
+const { lbl, title, text, id } = Astro.props;
+---
+<div class="sec-head reveal"><Label text={lbl} /><div class="sec-head-row"><h2 id={id} set:html={title} /><slot name="action" /></div>{text && <p class="sec-head-text" set:html={text} />}</div>

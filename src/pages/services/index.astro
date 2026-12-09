@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Btn from '../../components/Btn.astro';
+import WaBtn from '../../components/WaBtn.astro';
+import Photo from '../../components/Photo.astro';
+import PageHero from '../../components/PageHero.astro';
+import SvcCard from '../../components/SvcCard.astro';
+import ProcessSection from '../../components/ProcessSection.astro';
+import { categories, services, CAT_LONG, CAT_PHOTO } from '../../lib/utils';
+import { breadcrumbSchema } from '../../lib/schema';
+---
+<Base
+  title="Web Design, SEO & Marketing Services Colchester | CallsPedia"
+  description="Web design, WordPress, ecommerce, local SEO, Google Business Profile, social media and Google Ads services for Colchester businesses. Get a free quote."
+  schema={[breadcrumbSchema([{ name: 'Services', url: '/services/' }])]}
+>
+<PageHero
+  crumbs={[{ name: 'Services' }]}
+  eyebrow="Our services"
+  title='Our services in <span class="hl">Colchester</span>'
+  lead="Websites, online shops, SEO and marketing, everything your business needs to get found, win trust and turn visitors into customers. Delivered by one friendly team in Colchester."
+  photo="services-hero"
+>
+  <Fragment slot="actions"><Btn href="/contact/" label="Get a free quote" /><WaBtn /></Fragment>
+</PageHero>
+<nav class="cat-jump" aria-label="Service categories"><div class="container"><ul>{categories.map((c) => <li><a href={`#${c.id}`}><Icon name={c.icon} />{c.name}</a></li>)}</ul></div></nav>
+{categories.map((c, ci) => (
+  <section class={`section ${ci % 2 ? 's-dark' : 's-light'}`} id={c.id} aria-labelledby={`${c.id}-title`}>
+    <div class="container">
+      <div class="svc-row svc-intro reveal">
+        <div>
+          <div class="svc-row-head"><p class="svc-num">0{ci + 1}</p><h2 class="svc-row-title" id={`${c.id}-title`}>{c.name}</h2></div>
+          <p class="svc-row-text">{CAT_LONG[c.id]}</p>
+          <Btn href="/contact/" label="Discuss your project" cls={ci % 2 ? 'btn-primary' : 'btn-dark'} />
+        </div>
+        <Photo name={CAT_PHOTO[c.id][0]} alt={CAT_PHOTO[c.id][1]} />
+      </div>
+      <div class="grid-3">{services.filter((s) => s.cat === c.id).map((s, i) => <SvcCard s={s} i={i} />)}</div>
+    </div>
+  </section>
+))}
+<ProcessSection />
+</Base>

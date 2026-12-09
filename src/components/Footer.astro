@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import Btn from './Btn.astro';
+import WaBtn from './WaBtn.astro';
+import Logo from './Logo.astro';
+import { site, services, areas, sUrl, aUrl, addr, tel, mailto, wa } from '../lib/utils';
+const list = (cats: string[]) => services.filter((s) => cats.includes(s.cat));
+const social = Object.entries(site.social).filter(([, u]) => u);
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer-cta">
+      <h2><span>Have a project</span><span class="muted">in mind?</span></h2>
+      <div class="footer-cta-actions">
+        <Btn href="/contact/" label="Get your free quote" cls="btn-primary" />
+        <WaBtn label="Chat on WhatsApp" />
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo />
+        <p>CallsPedia is a web design and digital marketing agency in Colchester, helping local businesses get found on Google, win more customers and grow.</p>
+        <ul class="footer-contact">
+          <li><Icon name="pin" /><span>{addr.street},<br />{addr.locality}, {addr.postcode}, UK</span></li>
+          <li><Icon name="phone" /><a href={tel}>{site.phone}</a></li>
+          <li><Icon name="mail" /><a href={mailto}>{site.email}</a></li>
+          <li><Icon name="whatsapp" /><a href={wa()} target="_blank" rel="noopener">Message us on WhatsApp</a></li>
+        </ul>
+        {social.length > 0 && <div class="social">{social.map(([n, u]) => <a href={u} target="_blank" rel="noopener" aria-label={n}><Icon name={n} /></a>)}</div>}
+      </div>
+      <div><p class="footer-title">Websites &amp; Ecommerce</p><ul>{list(['web', 'ecom']).map((s) => <li><a href={sUrl(s)}>{s.name}</a></li>)}</ul></div>
+      <div><p class="footer-title">SEO &amp; Marketing</p><ul>{list(['seo', 'marketing']).map((s) => <li><a href={sUrl(s)}>{s.name}</a></li>)}</ul></div>
+      <div>
+        <p class="footer-title">Company</p>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/services/">All Services</a></li>
+          <li><a href="/areas/">Areas We Serve</a></li>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/blog/">Blog</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        </ul>
+        <p class="footer-title footer-title-gap">Opening hours</p>
+        <ul class="footer-hours">{site.hours.map((h) => <li><span>{h.days}</span><span>{h.time}</span></li>)}</ul>
+      </div>
+    </div>
+    <div class="footer-areas"><p><strong><a href="/areas/">Areas we serve</a>:</strong> {areas.map((a, i) => <Fragment>{i > 0 && ' · '}<a href={aUrl(a)}>{a.name}</a></Fragment>)}, in and around Colchester, Essex.</p></div>
+  </div>
+  <p class="wordmark" aria-hidden="true">CallsPedia</p>
+  <div class="footer-bottom"><div class="container footer-bottom-in">
+    <p>&copy; <span data-year>{new Date().getFullYear()}</span> CallsPedia. All rights reserved.</p>
+    <p>Web Design, SEO &amp; Digital Marketing Agency in Colchester</p>
+  </div></div>
+</footer>
+<a class="float-wa" href={wa()} target="_blank" rel="noopener" aria-label="Chat with CallsPedia on WhatsApp"><Icon name="whatsapp" /><span class="float-wa-tip">Chat with us</span></a>
+<nav class="mbar" aria-label="Quick contact">
+  <a href={tel}><Icon name="phone" /><span>Call</span></a>
+  <a href={wa()} target="_blank" rel="noopener" class="mbar-wa"><Icon name="whatsapp" /><span>WhatsApp</span></a>
+  <a href="/contact/" class="mbar-quote"><Icon name="send" /><span>Free Quote</span></a>
+</nav>

@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Btn from '../components/Btn.astro';
+import WaBtn from '../components/WaBtn.astro';
+import Label from '../components/Label.astro';
+import Photo from '../components/Photo.astro';
+import HeroMedia from '../components/HeroMedia.astro';
+import PhotoCredit from '../components/PhotoCredit.astro';
+import SecHead from '../components/SecHead.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import FactsCard from '../components/FactsCard.astro';
+import ProcessSection from '../components/ProcessSection.astro';
+import Testimonials from '../components/Testimonials.astro';
+import AreasSection from '../components/AreasSection.astro';
+import FaqSection from '../components/FaqSection.astro';
+import PostCard from '../components/PostCard.astro';
+import ContactLines from '../components/ContactLines.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { projects, posts, addrLine, words, type Faq } from '../lib/utils';
+import { faqSchema } from '../lib/schema';
+
+const homeFaqs: Faq[] = [
+  { q: 'Where is CallsPedia based?', a: `CallsPedia is based at ${addrLine}, in the Greenstead area of Colchester. We meet Colchester businesses in person and also work by phone, video call, email and WhatsApp.` },
+  { q: 'How much does a website cost in Colchester?', a: 'It depends on what you need. A simple brochure website costs much less than a custom online shop, so we give every business a clear, fixed quote after a free consultation, with everything listed and no hidden extras.' },
+  { q: 'Do you offer local SEO in Colchester?', a: 'Yes. Local SEO is one of our core services. We optimise your Google Business Profile, website and local listings so you appear when people in Colchester search for your services on Google and Google Maps.' },
+  { q: 'Will I own my website?', a: 'Yes. You own your website, domain, content and accounts outright. There are no long term contracts, and we never hold your website hostage.' },
+  { q: 'Can you help if I already have a website?', a: 'Yes. We can redesign or speed up your existing website, fix technical SEO issues, take over its maintenance, or focus on SEO and marketing to bring more customers to it.' },
+  { q: 'How do I get started?', a: "Call us, send a WhatsApp message or fill in the contact form. We'll arrange a free, no obligation consultation, then send a clear plan and fixed quote." },
+];
+const marqueeItems = ['Web Design', 'SEO', 'Ecommerce', 'Google Ads', 'Social Media', 'Colchester'];
+const statement =
+  'CallsPedia is a Colchester web design and digital marketing agency helping local businesses get found on Google, win trust and grow, with websites, online shops, SEO and marketing that all work together.';
+---
+<Base
+  title="Web Design Colchester | SEO & Digital Marketing | CallsPedia"
+  description="CallsPedia is a web design and SEO agency in Colchester. Fast, mobile friendly websites, local SEO and digital marketing for local businesses. Free quote."
+  schema={[faqSchema(homeFaqs)]}
+>
+<section class="hero grain" data-hero>
+  <HeroMedia />
+  <div class="hero-art" aria-hidden="true"><span class="beam"></span></div>
+  <div class="container hero-in">
+    <Label text="Web design &amp; SEO agency &middot; Colchester" />
+    <h1 class="hero-title"><span class="ht-a">Web Design</span> <span class="ht-b">Colchester</span></h1>
+    <div class="hero-bottom">
+      <p class="lead">CallsPedia is a Colchester web design and SEO agency. We build fast, mobile friendly websites and help local businesses get found on Google, win more enquiries and grow.</p>
+      <div class="hero-actions"><Btn href="/contact/" label="Get a free quote" /><WaBtn /></div>
+    </div>
+    <div class="hero-foot">
+      <ul class="hero-trust"><li><Icon name="check" />Free consultation</li><li><Icon name="check" />No long term contracts</li><li><Icon name="check" />{projects.length}+ websites launched</li><li><Icon name="check" />You own everything</li></ul>
+      <a href="#about" class="scroll-badge" aria-label="Scroll to learn more about CallsPedia">
+        <svg class="badge-text" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="badge-circle" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" /></defs><text><textPath href="#badge-circle">CALLSPEDIA • WEB DESIGN • COLCHESTER •</textPath></text></svg>
+        <Icon name="arrowDown" />
+      </a>
+    </div>
+    <div class="hero-credit"><PhotoCredit name="home" /></div>
+  </div>
+</section>
+
+<section class="section s-light" id="about" aria-labelledby="about-title">
+  <div class="container about-grid">
+    <div class="about-side reveal"><Photo name="about" alt="A small team collaborating on laptops around a table" cls="about-photo" pin tag="Based in Colchester" /></div>
+    <div class="about-main">
+      <Label text="About us" />
+      <h2 id="about-title" class="sr-only">About CallsPedia, web design agency in Colchester</h2>
+      <p class="statement fill" data-fill set:html={words(statement)} />
+      <div class="stats reveal">
+        <div class="stat"><b>13</b><p>Digital services under one roof</p></div>
+        <div class="stat"><b>{projects.length}</b><p>Live websites launched</p></div>
+        <div class="stat"><b>0</b><p>Long term contracts required</p></div>
+        <div class="stat"><b>100<span>%</span></b><p>Ownership of your website &amp; accounts</p></div>
+      </div>
+      <div class="about-cta reveal"><Btn href="/about/" label="More about us" cls="btn-dark" /><Btn href="/contact/" label="Book a free call" cls="btn-outline" /></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">{[0, 1].map(() => <div class="marquee-group">{marqueeItems.map((t, i) => <Fragment><span class={i % 2 ? 'o' : undefined}>{t}</span><Icon name="asterisk" /></Fragment>)}</div>)}</div></div>
+
+<section class="section s-light" aria-labelledby="svc-title">
+  <div class="container">
+    <div class="sec-head reveal">
+      <Label text="Services" />
+      <h2 class="display" id="svc-title"><span>Solutions that</span><span class="indent">drive <span class="muted">results</span></span></h2>
+      <p class="sec-head-text">Websites, online shops, SEO and marketing for Colchester businesses, everything you need to win customers online, from one local team.</p>
+    </div>
+    <ServiceRows />
+  </div>
+</section>
+
+<section class="section s-black grain" aria-labelledby="work-title">
+  <div class="hero-art" aria-hidden="true"><span class="orb" style="width:50vw;aspect-ratio:1;left:-15%;top:-10%;opacity:.25;filter:blur(60px)"></span></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <Label text="Portfolio" />
+      <div class="sec-head-row"><h2 class="display" id="work-title"><span>Latest <span class="muted">projects</span></span></h2><Btn href="/portfolio/" label="View all work" cls="btn-glass" /></div>
+    </div>
+    <div class="proj-grid">{projects.filter((p) => p.featured).slice(0, 4).map((p, i) => <ProjectCard p={p} i={i} />)}</div>
+  </div>
+</section>
+
+<section class="section s-light seo-sec" aria-labelledby="seo-title">
+  <div class="container seo-grid">
+    <div class="seo-copy reveal">
+      <Label text="Web design Colchester" />
+      <h2 id="seo-title">A Colchester web design agency <span class="muted">focused on results</span></h2>
+      <p>Your website is often the first impression a customer in Colchester gets of your business. We design and build websites that load fast, look great on every phone and are set up properly for Google from day one, so people searching for what you do can find you, trust you and get in touch.</p>
+      <p>Because we're a local agency, we understand how people in Colchester search. We combine <a class="text-link" href="/services/website-design-development/">website design</a> with <a class="text-link" href="/services/local-seo/">local SEO</a>, a fully optimised <a class="text-link" href="/services/google-business-profile/">Google Business Profile</a> and, where it makes sense, <a class="text-link" href="/services/google-facebook-ads/">Google and Facebook Ads</a>, one joined up plan instead of separate suppliers.</p>
+      <p>Every project starts with a free consultation and a clear, fixed quote. You keep full ownership of your website, domain and accounts, and there are no long term contracts.</p>
+      <ul class="checklist">
+        <li><span class="ck"><Icon name="check" /></span><span>Mobile first, fast loading websites built to convert</span></li>
+        <li><span class="ck"><Icon name="check" /></span><span>SEO ready structure, schema markup and Core Web Vitals</span></li>
+        <li><span class="ck"><Icon name="check" /></span><span>Local SEO and Google Maps visibility in Colchester</span></li>
+        <li><span class="ck"><Icon name="check" /></span><span>Fixed pricing and one point of contact from start to finish</span></li>
+      </ul>
+    </div>
+    <FactsCard />
+  </div>
+</section>
+
+<ProcessSection />
+<Testimonials />
+<AreasSection />
+<FaqSection faqs={homeFaqs} text="Quick answers to the questions Colchester businesses ask us most." />
+
+<section class="section s-light" aria-labelledby="blog-title">
+  <div class="container">
+    <SecHead lbl="Insights" title='Latest from <span class="muted">the blog</span>' id="blog-title"><Btn slot="action" href="/blog/" label="View all articles" cls="btn-dark" /></SecHead>
+    <div class="post-grid">{posts.slice(0, 3).map((p, i) => <PostCard p={p} i={i} />)}</div>
+  </div>
+</section>
+
+<section class="section s-black grain" id="quote" aria-labelledby="quote-title">
+  <div class="container contact-grid">
+    <div class="contact-intro reveal">
+      <Label text="Contact" />
+      <h2 class="display" id="quote-title"><span>Let's talk</span><span class="muted">about your project</span></h2>
+      <p class="lead">Tell us a little about your business and what you'd like to achieve. We'll come back with honest advice and a clear, fixed quote, with no obligation.</p>
+      <ContactLines />
+    </div>
+    <div class="form-card reveal">
+      <p class="form-title">Request your free quote</p>
+      <ContactForm id="home" />
+    </div>
+  </div>
+</section>
+</Base>
