@@ -4,7 +4,7 @@ import { site, addr, services, projects, tel, mailto } from '../lib/utils';
 const hours = site.hours.filter((h) => !/closed/i.test(h.time)).map((h) => `${h.days}, ${h.time.replace(/:00/g, '')}`);
 ---
 <aside class="facts reveal" aria-labelledby="facts-title">
-  <p class="facts-title" id="facts-title">CallsPedia at a glance</p>
+  <p class="facts-title" id="facts-title">Callspeedia at a glance</p>
   <dl class="facts-list">
     <div><dt>What we do</dt><dd>Web design, ecommerce, SEO and digital marketing</dd></div>
     <div><dt>Based in</dt><dd>{addr.street}, Greenstead, {addr.locality} {addr.postcode}</dd></div>

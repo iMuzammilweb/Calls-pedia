@@ -35,7 +35,7 @@ const areas = [
     alt: 'Colchester Town Hall clock tower on the High Street',
     landmarks: ['Colchester Castle', 'Castle Park', 'High Street', 'Firstsite', 'Dutch Quarter'],
     description: 'Web design and local SEO for businesses in Colchester City Centre, CO1. Fast websites and Google Maps visibility from a Colchester agency. Free quote.',
-    lead: `CallsPedia builds fast websites and runs local SEO for shops, restaurants, salons and professional firms in Colchester City Centre, so people walking past the castle or searching on their phone find you first.`,
+    lead: `Callspeedia builds fast websites and runs local SEO for shops, restaurants, salons and professional firms in Colchester City Centre, so people walking past the castle or searching on their phone find you first.`,
     intro: [
       `The city centre is the busiest search area in Colchester. Visitors to Colchester Castle, students heading to Firstsite and shoppers in Culver Square and Lion Walk all reach for their phones before they choose where to eat, shop or book. A website for a Colchester City Centre business has to load in under three seconds on 4G, show your opening hours clearly and put a tap to call button where a thumb can reach it.`,
       `We design websites for independent shops on the High Street and Head Street, cafés in the Dutch Quarter, hair and beauty salons, estate agents, solicitors and accountants with offices near the Town Hall. Each site is built on clean code with proper page titles, LocalBusiness schema and fast image loading, so Google understands what you do and where you are.`,
@@ -61,7 +61,7 @@ const areas = [
     alt: 'The lake in Lexden Park nature reserve, Colchester',
     landmarks: ['Lexden Park', 'Lexden Road', 'Lexden Earthworks', "St Leonard's Church"],
     description: 'Web design and local SEO in Lexden, Colchester CO3. Professional websites for clinics, practices, tutors and trades, built by a local team. Free quote.',
-    lead: `CallsPedia designs professional websites and runs local SEO for clinics, practices, tutors and trades in Lexden, the leafy west side of Colchester around Lexden Road and Lexden Park.`,
+    lead: `Callspeedia designs professional websites and runs local SEO for clinics, practices, tutors and trades in Lexden, the leafy west side of Colchester around Lexden Road and Lexden Park.`,
     intro: [
       `Lexden customers research before they call. A family choosing a private dentist, a tutor or a kitchen fitter in CO3 reads reviews, checks qualifications and compares prices on two or three websites first. Your website has to answer those questions on the first screen: who you are, what you charge or how you quote, and why people in Lexden trust you.`,
       `We build websites for dental and physiotherapy practices, architects, financial advisers, private tutors and the builders, decorators and gardeners who look after the larger period homes along Lexden Road. Each site gets clear service pages, real photos of your work, and a short contact form that lands straight in your inbox.`,
@@ -87,7 +87,7 @@ const areas = [
     alt: 'Zebras and giraffes in the African enclosure at Colchester Zoo in Stanway',
     landmarks: ['Colchester Zoo', 'Tollgate', 'Lakelands', 'Stanway Western Bypass'],
     description: 'Web design, ecommerce and local SEO in Stanway, Colchester CO3. Websites for retailers, trades and family firms near Tollgate. Free, no obligation quote.',
-    lead: `CallsPedia builds websites, online shops and local SEO for retailers, trades and family businesses in Stanway, from the Tollgate retail area to the new homes at Lakelands.`,
+    lead: `Callspeedia builds websites, online shops and local SEO for retailers, trades and family businesses in Stanway, from the Tollgate retail area to the new homes at Lakelands.`,
     intro: [
       `Stanway grew fast. The Tollgate shops, the Lakelands estate and the roads off the Western Bypass brought thousands of new households to the west of Colchester, and those households search Google for almost everything: a plumber on a Sunday, a nursery place, a gym, a takeaway. A Stanway business with a fast website and a complete Google Business Profile picks up those searches every day.`,
       `We design websites for independent retailers, trade counters, garages, nurseries, gyms and home service firms across Stanway. For shops that also sell online we build Shopify or WooCommerce stores with click and collect, stock that updates from one place, and product pages written for Google.`,
@@ -113,7 +113,7 @@ const areas = [
     alt: 'The lake in Highwoods Country Park, Colchester',
     landmarks: ['Highwoods Country Park', 'Highwoods Square', 'Tesco Highwoods'],
     description: 'Web design and local SEO in Highwoods, Colchester CO4. Affordable websites for home based businesses, coaches and local services. Free quote.',
-    lead: `CallsPedia builds affordable websites and local SEO for home based businesses, coaches, therapists and local services in Highwoods, in the north east of Colchester.`,
+    lead: `Callspeedia builds affordable websites and local SEO for home based businesses, coaches, therapists and local services in Highwoods, in the north east of Colchester.`,
     intro: [
       `Highwoods is mostly family homes built from the 1980s onwards, wrapped around Highwoods Country Park. A lot of the businesses here are run from home: childminders, beauty therapists, dog walkers, cleaners, tutors, bookkeepers and personal trainers. Most of their customers live within a couple of miles and find them on Google, Facebook or a neighbour’s recommendation.`,
       `We build simple, fast websites that make a home based business look established. A clear page for each service, honest prices or a “from” price, a few good photos, your reviews and a booking or contact button. Most Highwoods sites we build are five to eight pages and go live within a few weeks.`,
@@ -139,7 +139,7 @@ const areas = [
     alt: 'Colchester Community Stadium at the Northern Gateway in Mile End',
     landmarks: ['Colchester General Hospital', 'Colchester Community Stadium', 'Northern Gateway', 'Mile End Road'],
     description: 'Web design and local SEO in Mile End, Colchester CO4. Websites for clinics, sports and leisure businesses and trades near the Northern Gateway.',
-    lead: `CallsPedia builds websites and local SEO for clinics, sports and leisure businesses and trades in Mile End, home to Colchester General Hospital and the Community Stadium.`,
+    lead: `Callspeedia builds websites and local SEO for clinics, sports and leisure businesses and trades in Mile End, home to Colchester General Hospital and the Community Stadium.`,
     intro: [
       `Mile End sits on the northern edge of Colchester, and two big landmarks shape its search traffic. Colchester General Hospital on Turner Road brings patients, visitors and staff who look for parking, food, pharmacies and private treatment nearby. The Community Stadium and the Northern Gateway sports park bring match days, events and a growing leisure scene.`,
       `We design websites for physiotherapists, chiropractors, dentists and care providers near the hospital, for coaches, gyms and sports clubs around the Northern Gateway, and for the trades fitting out the new homes along Mile End Road. Each site is quick, secure and clear about what you offer and how to book.`,
@@ -165,7 +165,7 @@ const areas = [
     alt: 'Lake in Wivenhoe Park at the University of Essex, next to Greenstead',
     landmarks: ['University of Essex', 'Salary Brook', 'Greenstead roundabout'],
     description: 'Web design and local SEO in Greenstead, Colchester CO4, from an agency based right here. Websites for shops, takeaways, landlords and trades.',
-    lead: `CallsPedia is based in Greenstead, at Cyril Child Close in CO4. We build websites and run local SEO for the shops, takeaways, landlords and trades on our own doorstep.`,
+    lead: `Callspeedia is based in Greenstead, at Cyril Child Close in CO4. We build websites and run local SEO for the shops, takeaways, landlords and trades on our own doorstep.`,
     intro: [
       `Greenstead is where we work every day, so we know its customers well. The University of Essex Colchester campus sits right next door, which means thousands of students and staff searching for food, haircuts, phone repairs, rooms to rent and part time work. Alongside them live long established Greenstead families who want reliable local trades.`,
       `We build websites for takeaways and convenience stores, barbers and beauty salons, letting agents and landlords, and the plumbers, electricians and handymen who work across east Colchester. Because we are local, we can pop round to take photos, talk through your site in person and fix things quickly.`,
@@ -191,7 +191,7 @@ const areas = [
     alt: 'Shops at the junction of Prettygate Road in Prettygate, Colchester',
     landmarks: ['Prettygate Road', 'The Commons', 'Gosbecks Road'],
     description: 'Web design and local SEO in Prettygate, Colchester CO3. Simple, fast websites for home based firms, tutors, therapists and local trades. Free quote.',
-    lead: `CallsPedia builds simple, fast websites and local SEO for tutors, therapists, home based firms and trades in Prettygate, the residential area between Lexden and Shrub End.`,
+    lead: `Callspeedia builds simple, fast websites and local SEO for tutors, therapists, home based firms and trades in Prettygate, the residential area between Lexden and Shrub End.`,
     intro: [
       `Prettygate is a settled neighbourhood of post war homes, with a small parade of shops near Prettygate Road. Many of the businesses here serve the street around them: a hairdresser working from home, a piano teacher, a bookkeeper, a mobile mechanic, a painter and decorator. Their customers live close by and decide quickly, often from a single Google search.`,
       `We build small business websites that do one job well: turn that search into a call or a message. Clear services and prices, a few genuine reviews, your photo so people know who is coming, and a contact button on every page. You own the site and the domain outright.`,
@@ -217,7 +217,7 @@ const areas = [
     alt: 'Shrub End Church on Shrub End Road, Colchester',
     landmarks: ['Shrub End Road', 'Gosbecks Archaeological Park', 'Shrub End Church'],
     description: 'Web design and local SEO in Shrub End, Colchester CO2. Websites that win calls for trades, garages and landscapers in south west Colchester.',
-    lead: `CallsPedia builds websites and local SEO that win phone calls for trades, garages and landscapers in Shrub End, in the south west of Colchester near Gosbecks.`,
+    lead: `Callspeedia builds websites and local SEO that win phone calls for trades, garages and landscapers in Shrub End, in the south west of Colchester near Gosbecks.`,
     intro: [
       `Trade customers in Shrub End want three things from a website: proof you do the job, proof you are local and a fast way to get a quote. A roofer, a garage or a landscaper with clear before and after photos, a list of areas covered and a phone number at the top of every page will beat a bigger firm with a slow, generic site.`,
       `We build websites for electricians, plumbers, roofers, builders, car garages, MOT centres, landscapers and fencing firms across Shrub End and Berechurch. Every site includes a quote form that asks the right questions, so you get the details you need before you call back.`,
@@ -243,7 +243,7 @@ const areas = [
     alt: 'Old Heath Road in Old Heath, Colchester',
     landmarks: ['Old Heath Road', 'Fingringhoe Road', 'River Colne'],
     description: 'Web design and local SEO in Old Heath, Colchester CO2. Fast websites for local shops, takeaways and trades along Old Heath Road. Free, fixed quote.',
-    lead: `CallsPedia builds fast websites and local SEO for shops, takeaways and trades in Old Heath, between the Hythe and the road south to Rowhedge.`,
+    lead: `Callspeedia builds fast websites and local SEO for shops, takeaways and trades in Old Heath, between the Hythe and the road south to Rowhedge.`,
     intro: [
       `Old Heath is one of Colchester’s older neighbourhoods, built along Old Heath Road and Fingringhoe Road on the south east side of the city. Its businesses are mostly local: a convenience store, a barber, a takeaway, a café, and the many tradespeople who live here and work across Colchester.`,
       `We build websites that are quick to load and quick to update. A takeaway can change its menu in minutes, a barber can show today’s opening hours, and a trade can add a new project gallery from their phone. No monthly lock in, and you own everything we build.`,
@@ -269,7 +269,7 @@ const areas = [
     alt: 'The River Colne at the Hythe, Colchester',
     landmarks: ['Hythe Quay', 'River Colne', 'Hythe station', 'University Quays'],
     description: 'Web design and SEO at the Hythe, Colchester CO2. Websites for studios, start ups and student focused businesses by the River Colne. Free quote.',
-    lead: `CallsPedia builds websites, branding friendly designs and SEO for studios, start ups and student focused businesses at the Hythe, Colchester’s old port on the River Colne.`,
+    lead: `Callspeedia builds websites, branding friendly designs and SEO for studios, start ups and student focused businesses at the Hythe, Colchester’s old port on the River Colne.`,
     intro: [
       `The Hythe was Colchester’s working port for centuries. Today the old quays along the River Colne hold flats, student halls at University Quays, workshops and creative studios, with Hythe station linking the area to the city centre and Wivenhoe. It is one of the places in Colchester where new businesses start.`,
       `We build websites for start ups, photographers, designers, makers, small software firms and the food and drink businesses that serve the student population. For a new business we keep the first version lean: a clear offer, a few strong pages and analytics from day one, so you learn what works before spending more.`,
@@ -295,7 +295,7 @@ const areas = [
     alt: 'Maplehurst Road in north Colchester',
     landmarks: ['Chesterwell', 'Braiswick', 'Mill Road'],
     description: 'Web design and local SEO in Myland, Colchester CO4. Websites for childcare, fitness and home services serving Myland, Chesterwell and Braiswick.',
-    lead: `CallsPedia builds websites and local SEO for childcare providers, fitness businesses and home services in Myland, including the new homes at Chesterwell and the streets around Braiswick and Mill Road.`,
+    lead: `Callspeedia builds websites and local SEO for childcare providers, fitness businesses and home services in Myland, including the new homes at Chesterwell and the streets around Braiswick and Mill Road.`,
     intro: [
       `Myland has changed more than almost any part of Colchester in recent years. The Chesterwell development brought hundreds of new households to the north of the city, and new households search for everything at once: nurseries, after school clubs, cleaners, gardeners, gyms, dentists and someone to put up shelves.`,
       `We build websites for the businesses that serve those families. Nurseries and childminders who need clear Ofsted details and session prices, personal trainers and fitness classes with timetables and booking, and home service firms with a simple quote form. Every site is built to work on a phone first, because that is where these searches happen.`,
@@ -321,7 +321,7 @@ const areas = [
     alt: 'Wivenhoe waterfront seen across the River Colne',
     landmarks: ['Wivenhoe Quay', 'River Colne', 'Wivenhoe station', 'University of Essex'],
     description: 'Web design and local SEO in Wivenhoe, Colchester CO7. Websites for pubs, cafés, makers, consultants and holiday lets in the riverside town.',
-    lead: `CallsPedia builds websites, online shops and local SEO for pubs, cafés, makers, consultants and holiday lets in Wivenhoe, the riverside town on the Colne just south east of Colchester.`,
+    lead: `Callspeedia builds websites, online shops and local SEO for pubs, cafés, makers, consultants and holiday lets in Wivenhoe, the riverside town on the Colne just south east of Colchester.`,
     intro: [
       `Wivenhoe has a character of its own: a working quay, narrow streets of old fishermen’s cottages, the Nottage Maritime Institute, a station on the line to Colchester and Clacton, and the University of Essex on its doorstep. Its businesses range from waterside pubs and cafés to artists, boatyards, therapists and consultants who work from home.`,
       `We build websites that match that character, with real photos of the quay and the river rather than stock images, clear information for visitors and an easy way to book or buy. For makers and artists we add simple online shops, and for holiday lets we connect direct booking so you pay less in platform fees.`,
@@ -347,7 +347,7 @@ const areas = [
     alt: 'Colourful beach huts along the beach at West Mersea',
     landmarks: ['Mersea Island', 'The Strood', 'Coast Road', 'West Mersea beach'],
     description: 'Web design and SEO in West Mersea, Mersea Island CO5. Websites for seafood restaurants, holiday parks, holiday lets and boat services. Free quote.',
-    lead: `CallsPedia builds websites, booking systems and local SEO for seafood restaurants, holiday parks, holiday lets and boat services in West Mersea on Mersea Island.`,
+    lead: `Callspeedia builds websites, booking systems and local SEO for seafood restaurants, holiday parks, holiday lets and boat services in West Mersea on Mersea Island.`,
     intro: [
       `West Mersea is the main town on Mersea Island, reached from the mainland across the Strood, the causeway that floods at the highest tides. It is known for its oysters, the seafood huts and restaurants along Coast Road, its sailing clubs and the long line of beach huts facing the Blackwater estuary.`,
       `Most Mersea businesses depend on visitors, and visitors decide online. We build websites with clear menus, opening times, booking and directions, including a link to the Strood tide times so guests do not arrive to a flooded road. For holiday parks and lets we add availability calendars and direct booking.`,
@@ -373,7 +373,7 @@ const areas = [
     alt: 'Shops along Church Road in Tiptree',
     landmarks: ['Church Road', 'Tiptree Heath', 'Wilkin & Sons'],
     description: 'Web design, ecommerce and local SEO in Tiptree, CO5. Websites and online shops for food producers, Church Road retailers, trades and farms.',
-    lead: `CallsPedia builds websites, online shops and local SEO for food producers, retailers, trades and farm businesses in Tiptree, the large village south west of Colchester best known for its jam.`,
+    lead: `Callspeedia builds websites, online shops and local SEO for food producers, retailers, trades and farm businesses in Tiptree, the large village south west of Colchester best known for its jam.`,
     intro: [
       `Tiptree is famous for Wilkin & Sons, who have made jam here since 1885, and the village has a strong food and farming side as a result. Alongside the growers and producers, Church Road carries a busy run of independent shops, cafés and services, and Tiptree Heath gives the village one of the largest areas of heathland left in Essex.`,
       `We build ecommerce websites for farm shops, bakers and small food producers who want to sell online, with product pages, delivery zones and gift options. For shops and services on Church Road we build fast local websites that show opening hours, offers and contact details clearly.`,
@@ -399,7 +399,7 @@ const areas = [
     alt: "St Andrew's Church with its timber spire in Marks Tey",
     landmarks: ['Marks Tey station', 'A12 and A120 junction', "St Andrew's Church"],
     description: 'Web design and local SEO in Marks Tey, Colchester CO6. Websites for logistics and trade firms, garages and home businesses by the A12.',
-    lead: `CallsPedia builds websites and local SEO for logistics and trade firms, garages and home businesses in Marks Tey, the village where the A12 meets the A120 west of Colchester.`,
+    lead: `Callspeedia builds websites and local SEO for logistics and trade firms, garages and home businesses in Marks Tey, the village where the A12 meets the A120 west of Colchester.`,
     intro: [
       `Marks Tey is a crossroads. The A12 and A120 meet here, and Marks Tey station on the main line to London is also where the branch line to Sudbury begins. That makes the village a natural base for logistics firms, trade suppliers, garages and service companies that cover a wide area of north Essex.`,
       `We build websites for businesses whose customers are spread out: clear service pages, a map of the areas you cover, case studies and a quote form that captures the job details. For business to business firms we focus on credibility, with accreditations, insurance details and client logos where you have permission to use them.`,
@@ -425,7 +425,7 @@ const areas = [
     alt: 'Ivy House and the Essex Rose tea room on the High Street in Dedham',
     landmarks: ['Dedham Vale', 'River Stour', "St Mary's Church", 'Flatford'],
     description: 'Web design and SEO in Dedham, CO7. Websites with booking for tearooms, galleries, pubs, B&Bs and venues in Constable Country. Free quote.',
-    lead: `CallsPedia builds websites, booking systems and local SEO for tearooms, galleries, pubs, B&Bs and venues in Dedham, the village at the heart of Constable Country on the River Stour.`,
+    lead: `Callspeedia builds websites, booking systems and local SEO for tearooms, galleries, pubs, B&Bs and venues in Dedham, the village at the heart of Constable Country on the River Stour.`,
     intro: [
       `Dedham sits in Dedham Vale, the protected landscape John Constable painted, with the River Stour, the tower of St Mary’s Church and the walk to Flatford drawing visitors all year. The High Street is lined with tearooms, galleries, pubs and gift shops, and the surrounding lanes hold B&Bs, holiday cottages and wedding venues.`,
       `Visitors to Dedham plan carefully, so your website needs to look as good as the village. We build sites with large, high quality photos, clear opening times, menus, room details and direct booking. For galleries and gift shops we add online shops so visitors can buy again after they go home.`,
@@ -451,7 +451,7 @@ const areas = [
     alt: 'Boats and houses on the waterfront at Rowhedge',
     landmarks: ['Rowhedge waterfront', 'River Colne', 'Rowhedge ferry'],
     description: 'Web design and local SEO in Rowhedge, Colchester CO5. Websites for pubs, home businesses and trades in the riverside village opposite Wivenhoe.',
-    lead: `CallsPedia builds websites and local SEO for pubs, home businesses and trades in Rowhedge, the riverside village on the Colne opposite Wivenhoe.`,
+    lead: `Callspeedia builds websites and local SEO for pubs, home businesses and trades in Rowhedge, the riverside village on the Colne opposite Wivenhoe.`,
     intro: [
       `Rowhedge grew up around shipbuilding and the river. The old quay is now lined with new homes, the waterfront pubs draw walkers and boat owners, and in season a small foot ferry crosses the Colne to Wivenhoe. It is a close village where most businesses are run by people who live there.`,
       `We build websites for the pubs and cafés on the waterfront, for home based professionals and therapists, and for the builders, electricians and gardeners who work across Rowhedge, Old Heath and the rest of Colchester. Each site is simple to update and built to work on any phone.`,
@@ -477,7 +477,7 @@ const areas = [
     alt: 'St Michael and All Angels Church in Copford',
     landmarks: ['Copford Green', 'St Michael and All Angels Church', 'London Road'],
     description: 'Web design and local SEO in Copford, Colchester CO6. Websites for farm businesses, trades and garden services between Stanway and Marks Tey.',
-    lead: `CallsPedia builds websites and local SEO for farm businesses, trades and garden services in Copford, the village on London Road between Stanway and Marks Tey.`,
+    lead: `Callspeedia builds websites and local SEO for farm businesses, trades and garden services in Copford, the village on London Road between Stanway and Marks Tey.`,
     intro: [
       `Copford is a spread out village west of Colchester, with Copford Green to the south and the old London Road running through. St Michael and All Angels Church is known well beyond the village for its rare twelfth century wall paintings. The businesses here are a mix of farms, equestrian yards, garden services and trades.`,
       `We build websites for rural and village businesses that need to reach customers across a wide area. Clear service pages, photos of real jobs and livestock or produce, a map of the area you cover and a contact form that works on a phone in a field with one bar of signal.`,

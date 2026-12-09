@@ -6,7 +6,7 @@ interface Props { id?: string }
 const { id = 'quote' } = Astro.props;
 ---
 <form class="form" action={site.formAction} method="POST" data-form>
-  <input type="hidden" name="_subject" value="New enquiry from the CallsPedia website" />
+  <input type="hidden" name="_subject" value="New enquiry from the Callspeedia website" />
   <input type="hidden" name="_template" value="table" />
   <input type="hidden" name="_captcha" value="false" />
   <input type="hidden" name="_next" value="" data-next />
@@ -20,7 +20,7 @@ const { id = 'quote' } = Astro.props;
     <div class="field"><label for={`${id}-service`}>Service required</label><select id={`${id}-service`} name="service"><option value="" disabled selected>Select a service</option>{categories.map((c) => <optgroup label={c.name}>{services.filter((s) => s.cat === c.id).map((s) => <option value={s.name} data-slug={s.slug}>{s.name}</option>)}</optgroup>)}<option value="Not sure, need advice">Not sure. I need advice</option></select></div>
     <div class="field"><label for={`${id}-budget`}>Project budget</label><select id={`${id}-budget`} name="budget"><option value="" selected>Prefer not to say</option><option>Under £1,000</option><option>£1,000 to £3,000</option><option>£3,000 to £5,000</option><option>£5,000+</option><option>Monthly marketing budget</option></select></div>
     <div class="field full"><label for={`${id}-msg`}>Message <span class="req">*</span></label><textarea id={`${id}-msg`} name="message" required rows="4" placeholder="Tell us about your business and what you'd like to achieve"></textarea></div>
-    <label class="consent field full"><input type="checkbox" name="consent" value="Yes" required /><span>I agree to CallsPedia contacting me about my enquiry. Read our <a href="/privacy-policy/">privacy policy</a>.</span></label>
+    <label class="consent field full"><input type="checkbox" name="consent" value="Yes" required /><span>I agree to Callspeedia contacting me about my enquiry. Read our <a href="/privacy-policy/">privacy policy</a>.</span></label>
   </div>
   <button class="btn btn-primary btn-block" type="submit" data-submit><span>Send enquiry</span><span class="btn-ic"><Icon name="arrowUR" /></span></button>
   <p class="form-note"><Icon name="shield" /> Your details are safe with us. We usually reply within one working day.</p>

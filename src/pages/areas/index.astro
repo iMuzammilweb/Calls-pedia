@@ -23,19 +23,19 @@ const postcodes = Object.entries(
 const schema = [
   {
     '@type': 'ItemList',
-    name: 'Areas CallsPedia serves in Colchester',
+    name: 'Areas Callspeedia serves in Colchester',
     itemListElement: areas.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: abs(aUrl(a)), name: `Web design in ${a.name}` })),
   },
   breadcrumbSchema([{ name: 'Areas', url }]),
   faqSchema(faqs),
 ];
 ---
-<Base title="Areas We Serve in Colchester | Web Design & SEO | CallsPedia" description="Web design and local SEO across Colchester: city centre, Lexden, Stanway, Highwoods, Wivenhoe, Tiptree, West Mersea and more. Find your area." image="/assets/img/photos/areas-hero.webp" schema={schema}>
+<Base title="Areas We Serve in Colchester | Web Design & SEO | Callspeedia" description="Web design and local SEO across Colchester: city centre, Lexden, Stanway, Highwoods, Wivenhoe, Tiptree, West Mersea and more. Find your area." image="/assets/img/photos/areas-hero.webp" schema={schema}>
 <PageHero
   crumbs={[{ name: 'Areas' }]}
   eyebrow="Areas we serve"
   title='Web design across <span class="hl">Colchester</span>'
-  lead="CallsPedia works with businesses in every part of Colchester, from the city centre and Lexden to Wivenhoe, Tiptree and Mersea Island. Pick your area to see how we help businesses there."
+  lead="Callspeedia works with businesses in every part of Colchester, from the city centre and Lexden to Wivenhoe, Tiptree and Mersea Island. Pick your area to see how we help businesses there."
   photo="areas-hero"
 >
   <Fragment slot="actions"><Btn href="/contact/" label="Get a free quote" /><WaBtn /></Fragment>

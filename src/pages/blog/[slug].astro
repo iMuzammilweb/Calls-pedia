@@ -27,7 +27,7 @@ const schema = [
     mainEntityOfPage: abs(url),
     image: abs(img),
     inLanguage: 'en-GB',
-    author: { '@type': 'Organization', name: 'CallsPedia', url: abs('/') },
+    author: { '@type': 'Organization', name: 'Callspeedia', url: abs('/') },
     publisher: { '@id': abs('/#business') },
   },
   breadcrumbSchema([{ name: 'Blog', url: '/blog/' }, { name: p.title, url }]),
@@ -35,7 +35,7 @@ const schema = [
 ---
 <Base title={p.metaTitle} description={p.description} image={img} ogType="article" schema={schema}>
 <PageHero crumbs={[{ name: 'Blog', url: '/blog/' }, { name: p.title }]} eyebrow={p.category} title={p.title} lead={p.description} photo={postPhotoName(p)}>
-  <p slot="extra" class="post-head-meta"><span><Icon name="user" />CallsPedia Team</span><span><Icon name="calendar" /><time datetime={p.date}>{fmtDate(p.date)}</time></span><span><Icon name="clock" />{p.readTime} min read</span></p>
+  <p slot="extra" class="post-head-meta"><span><Icon name="user" />Callspeedia Team</span><span><Icon name="calendar" /><time datetime={p.date}>{fmtDate(p.date)}</time></span><span><Icon name="clock" />{p.readTime} min read</span></p>
 </PageHero>
 <section class="section s-light">
   <div class="container article-layout">

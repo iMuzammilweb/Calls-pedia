@@ -38,7 +38,7 @@ export const tel = `tel:${site.phoneE164}`;
 export const mailto = `mailto:${site.email}`;
 export const addr = site.address;
 export const addrLine = `${addr.street}, ${addr.locality}, ${addr.postcode}`;
-const DEFAULT_WA = "Hi CallsPedia, I'd like to talk about a project for my business.";
+const DEFAULT_WA = "Hi Callspeedia, I'd like to talk about a project for my business.";
 export const wa = (msg: string = DEFAULT_WA) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(msg)}`;
 export const fmtDate = (d: string) =>
   new Date(`${d}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -118,7 +118,7 @@ export const SERVICE_PROJECT: Record<string, string> = {
 };
 export const projectFor = (serviceSlug: string) => projects.find((p) => p.slug === SERVICE_PROJECT[serviceSlug]) || projects[0];
 
-export const areaTitle = (a: Area) => `Web Design ${a.name}${/Colchester/.test(a.name) ? '' : ', Colchester'} | CallsPedia`;
+export const areaTitle = (a: Area) => `Web Design ${a.name}${/Colchester/.test(a.name) ? '' : ', Colchester'} | Callspeedia`;
 
 /** Every indexable URL with its sitemap priority, in sitemap order. */
 export const sitemapEntries = (): { loc: string; priority: string }[] => [

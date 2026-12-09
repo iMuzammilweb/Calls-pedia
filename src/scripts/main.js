@@ -1,4 +1,4 @@
-/* CallsPedia — small, dependency-free site script */
+/* Callspeedia — small, dependency-free site script */
 (function () {
   'use strict';
 

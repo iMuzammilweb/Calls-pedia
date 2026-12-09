@@ -1,10 +1,10 @@
 /* ==========================================================================
-   CallsPedia — editorial dark theme
+   Callspeedia — editorial dark theme
    Brand variables (--cp-*) as supplied; colour themes are overrides below.
    ========================================================================== */
 
 :root {
-  /* CallsPedia Brand Colors */
+  /* Callspeedia Brand Colors */
   --cp-primary: #2878FF;
   --cp-primary-hover: #438AFF;
   --cp-primary-dark: #1557D6;

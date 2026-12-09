@@ -3,7 +3,7 @@ const posts = [
   {
     slug: 'local-seo-checklist-colchester-essex',
     title: 'The Local SEO Checklist for Colchester Businesses',
-    metaTitle: 'Local SEO Checklist for Colchester Businesses | CallsPedia',
+    metaTitle: 'Local SEO Checklist for Colchester Businesses | Callspeedia',
     description:
       'A practical local SEO checklist for small businesses in Colchester. Improve your Google Maps rankings, reviews and website to win more local customers.',
     date: '2026-11-24',
@@ -68,7 +68,7 @@ const posts = [
   {
     slug: 'how-much-does-a-website-cost-uk',
     title: 'How Much Does a Small Business Website Cost in the UK?',
-    metaTitle: 'Small Business Website Cost UK (2026 Guide) | CallsPedia',
+    metaTitle: 'Small Business Website Cost UK (2026 Guide) | Callspeedia',
     description:
       'What does a small business website cost in the UK? A Colchester web designer explains the main options, what you should get and the hidden costs to avoid.',
     date: '2026-11-10',
@@ -126,13 +126,13 @@ const posts = [
 <p>The cheapest website is rarely the best value. A site that loads quickly, ranks on Google and generates a few extra enquiries each month will usually pay for itself many times over. The right question isn’t just “how much does it cost?” but “how much will it help my business earn?”.</p>
 
 <h2>Get a clear, fixed quote</h2>
-<p>At CallsPedia we provide transparent, fixed quotes with everything listed up front. No surprises. <a href="/contact/">Tell us about your project</a> and we’ll recommend the right approach for your budget and goals.</p>
+<p>At Callspeedia we provide transparent, fixed quotes with everything listed up front. No surprises. <a href="/contact/">Tell us about your project</a> and we’ll recommend the right approach for your budget and goals.</p>
 `,
   },
   {
     slug: 'shopify-vs-woocommerce-uk',
     title: 'Shopify vs WooCommerce: Which Is Best for Your UK Online Shop?',
-    metaTitle: 'Shopify vs WooCommerce: Which Is Best? | CallsPedia',
+    metaTitle: 'Shopify vs WooCommerce: Which Is Best? | Callspeedia',
     description:
       'Shopify or WooCommerce? Compare costs, ease of use, flexibility, SEO and maintenance to choose the right ecommerce platform for your UK online shop.',
     date: '2026-10-27',
@@ -180,7 +180,7 @@ const posts = [
   {
     slug: 'google-business-profile-tips',
     title: '10 Google Business Profile Tips to Win More Local Customers',
-    metaTitle: '10 Google Business Profile Tips for Colchester | CallsPedia',
+    metaTitle: '10 Google Business Profile Tips for Colchester | Callspeedia',
     description:
       'Ten practical Google Business Profile tips for Colchester businesses, categories, photos, reviews and posts, to help you rank higher on Google Maps.',
     date: '2026-10-13',

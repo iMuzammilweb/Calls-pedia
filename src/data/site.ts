@@ -1,15 +1,15 @@
 // Core business details. Edit here and every page, the sitemap, schema and llms.txt update on the next build.
 const site = {
-  name: 'CallsPedia',
+  name: 'Callspeedia',
   // Colour theme: 'blue' (default brand palette), 'orange', 'lime' or 'violet'.
   // Preview them all at /colour-options/ before choosing, then rebuild.
   theme: 'blue',
   // IMPORTANT: set this to your live domain before deploying.
   // It is used for canonical URLs, the sitemap, Open Graph tags and schema markup.
-  url: 'https://www.callspedia.co.uk',
+  url: 'https://www.callspeedia.co.uk',
   tagline: 'Web Design, SEO & Digital Marketing Agency in Colchester',
   description:
-    'CallsPedia is a web design and digital marketing agency in Colchester, Essex. We build websites and online shops and provide SEO, Google Business Profile optimisation, social media and paid ads for local businesses.',
+    'Callspeedia is a web design and digital marketing agency in Colchester, Essex. We build websites and online shops and provide SEO, Google Business Profile optimisation, social media and paid ads for local businesses.',
   phone: '+44 7496 225365',
   phoneE164: '+447496225365',
   whatsapp: '447496225365',

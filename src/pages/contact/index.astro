@@ -16,9 +16,9 @@ const contactFaqs: Faq[] = [
   { q: 'Is the consultation really free?', a: "Yes. Your first consultation is completely free and there's no obligation. We'll give you honest advice even if you decide not to work with us." },
   { q: 'Can we meet in person?', a: "Absolutely. We're happy to meet businesses in and around Colchester, and we also work by phone and video call if that's easier." },
 ];
-const schema = [breadcrumbSchema([{ name: 'Contact', url: '/contact/' }]), { '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact CallsPedia', about: { '@id': abs('/#business') } }, faqSchema(contactFaqs)];
+const schema = [breadcrumbSchema([{ name: 'Contact', url: '/contact/' }]), { '@type': 'ContactPage', url: abs('/contact/'), name: 'Contact Callspeedia', about: { '@id': abs('/#business') } }, faqSchema(contactFaqs)];
 ---
-<Base title="Contact CallsPedia | Web Designer Colchester | Free Quote" description={`Contact CallsPedia in Colchester for a free website, SEO or marketing consultation. Call ${site.phone}, WhatsApp us or send an enquiry online.`} schema={schema}>
+<Base title="Contact Callspeedia | Web Designer Colchester | Free Quote" description={`Contact Callspeedia in Colchester for a free website, SEO or marketing consultation. Call ${site.phone}, WhatsApp us or send an enquiry online.`} schema={schema}>
 <PageHero
   crumbs={[{ name: 'Contact' }]}
   eyebrow="Contact us"
@@ -47,7 +47,7 @@ const schema = [breadcrumbSchema([{ name: 'Contact', url: '/contact/' }]), { '@t
 <section class="section s-light" aria-labelledby="map-title">
   <div class="container">
     <SecHead lbl="Find us" title='Based in <span class="muted">Colchester</span>' id="map-title" text={`${addrLine}, serving businesses across Colchester and the surrounding villages.`} />
-    <div class="map-wrap reveal"><iframe title="Map showing CallsPedia's location in Colchester" src={`https://www.google.com/maps?q=${mapQ}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    <div class="map-wrap reveal"><iframe title="Map showing Callspeedia's location in Colchester" src={`https://www.google.com/maps?q=${mapQ}&output=embed`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
   </div>
 </section>
 <FaqSection faqs={contactFaqs} title='Before you <span class="muted">get in touch</span>' />

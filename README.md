@@ -1,4 +1,4 @@
-# CallsPedia website
+# Callspeedia website
 
 A fast static website built with [Astro](https://astro.build). Every page is prerendered to plain HTML in `dist/`, so it runs on any web host with no server code.
 

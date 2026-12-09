@@ -34,13 +34,13 @@ const services = [
     icon: 'monitor',
     name: 'Website Design & Development',
     short: 'Bespoke, mobile first websites designed to look premium and win you more enquiries.',
-    title: 'Web Design Colchester | Website Design Agency | CallsPedia',
+    title: 'Web Design Colchester | Website Design Agency | Callspeedia',
     description:
-      'Website design in Colchester by CallsPedia. Fast, mobile friendly, SEO ready websites for local businesses that turn visitors into enquiries. Free quote.',
+      'Website design in Colchester by Callspeedia. Fast, mobile friendly, SEO ready websites for local businesses that turn visitors into enquiries. Free quote.',
     h1: 'Web Design in Colchester',
     lead: 'Fast, mobile first websites that look premium, rank on Google and turn visitors into enquiries, designed and built for small businesses in Colchester.',
     intro: [
-      "Your website is often the first impression a customer has of your business. If it's slow, dated or awkward to use on a phone, they'll head straight to a competitor. At CallsPedia we design and develop bespoke websites that make small businesses look as professional online as they are in person.",
+      "Your website is often the first impression a customer has of your business. If it's slow, dated or awkward to use on a phone, they'll head straight to a competitor. At Callspeedia we design and develop bespoke websites that make small businesses look as professional online as they are in person.",
       'Every site we build starts with your goals, more calls, more bookings, more sales, and is structured around the journey your customers actually take. Clean design, clear calls to action and solid technical foundations come as standard, so your website works as hard as you do.',
     ],
     included: [
@@ -81,7 +81,7 @@ const services = [
     icon: 'layout',
     name: 'WordPress Website Development',
     short: 'Fast, secure WordPress websites that are simple for you to update and manage.',
-    title: 'WordPress Developer Colchester | CallsPedia',
+    title: 'WordPress Developer Colchester | Callspeedia',
     description:
       'WordPress website development in Colchester. Fast, secure, easy to edit WordPress sites for local businesses, with SEO set up from day one.',
     h1: 'WordPress Developer in Colchester',
@@ -128,7 +128,7 @@ const services = [
     icon: 'wrench',
     name: 'Website Maintenance & Support',
     short: 'Updates, backups, security and changes handled for you, so your site just works.',
-    title: 'Website Maintenance Colchester | Support Plans | CallsPedia',
+    title: 'Website Maintenance Colchester | Support Plans | Callspeedia',
     description:
       'Website maintenance and support in Colchester: updates, backups, security checks, speed fixes and content changes on simple plans with no long contracts.',
     h1: 'Website Maintenance in Colchester',
@@ -177,7 +177,7 @@ const services = [
     icon: 'cart',
     name: 'Ecommerce Website Design',
     short: 'High converting online shops that make it easy for customers to browse and buy.',
-    title: 'Ecommerce Website Design Colchester | CallsPedia',
+    title: 'Ecommerce Website Design Colchester | Callspeedia',
     description:
       'Ecommerce website design in Colchester. Secure, fast online shops with smooth checkout, UK payments and product SEO, built to sell from day one.',
     h1: 'Ecommerce Websites in Colchester',
@@ -224,7 +224,7 @@ const services = [
     icon: 'bag',
     name: 'Shopify & WooCommerce Development',
     short: 'Expert Shopify and WooCommerce builds, customisations, migrations and fixes.',
-    title: 'Shopify & WooCommerce Developer Colchester | CallsPedia',
+    title: 'Shopify & WooCommerce Developer Colchester | Callspeedia',
     description:
       'Shopify and WooCommerce development in Colchester: new stores, theme customisation, integrations, migrations and speed fixes for online shops.',
     h1: 'Shopify & WooCommerce in Colchester',
@@ -271,7 +271,7 @@ const services = [
     icon: 'tag',
     name: 'eBay Store Setup & Design',
     short: 'Branded eBay shops and optimised listings that help you stand out and sell more.',
-    title: 'eBay Store Setup Colchester | eBay Shop Design | CallsPedia',
+    title: 'eBay Store Setup Colchester | eBay Shop Design | Callspeedia',
     description:
       'eBay shop setup and design from a Colchester agency. Branded storefronts, mobile friendly listing templates and keyword optimised listings that sell.',
     h1: 'eBay Store Setup in Colchester',
@@ -318,7 +318,7 @@ const services = [
     icon: 'scissors',
     name: 'Etsy Shop Setup & Optimisation',
     short: 'Etsy shop setup and SEO optimised listings that get your products discovered.',
-    title: 'Etsy Shop Setup & SEO Colchester | CallsPedia',
+    title: 'Etsy Shop Setup & SEO Colchester | Callspeedia',
     description:
       'Etsy shop setup and Etsy SEO from a Colchester agency. Optimised titles, tags, photos and listings that help makers get found and sell more.',
     h1: 'Etsy Shop Setup in Colchester',
@@ -367,7 +367,7 @@ const services = [
     icon: 'pin',
     name: 'Local SEO',
     short: 'Rank higher in Google Maps and local search when nearby customers need you.',
-    title: 'Local SEO Colchester | Rank on Google Maps | CallsPedia',
+    title: 'Local SEO Colchester | Rank on Google Maps | Callspeedia',
     description:
       'Local SEO in Colchester. Rank higher on Google Maps and local search with Google Business Profile optimisation, citations, reviews and local pages.',
     h1: 'Local SEO in Colchester',
@@ -414,7 +414,7 @@ const services = [
     icon: 'gauge',
     name: 'Technical & On Page SEO',
     short: 'Fix the technical issues and optimise the pages that hold your rankings back.',
-    title: 'Technical SEO Colchester | On Page SEO Agency | CallsPedia',
+    title: 'Technical SEO Colchester | On Page SEO Agency | Callspeedia',
     description:
       'Technical and on page SEO from a Colchester SEO agency: site audits, Core Web Vitals, schema markup, content optimisation and internal linking.',
     h1: 'Technical SEO in Colchester',
@@ -461,7 +461,7 @@ const services = [
     icon: 'star',
     name: 'Google Business Profile Optimisation',
     short: 'A fully optimised Google Business Profile that wins clicks, calls and reviews.',
-    title: 'Google Business Profile Optimisation Colchester | CallsPedia',
+    title: 'Google Business Profile Optimisation Colchester | Callspeedia',
     description:
       'Google Business Profile optimisation in Colchester: setup, verification, categories, photos, posts and reviews to help you rank in Google Maps.',
     h1: 'Google Business Profile in Colchester',
@@ -510,7 +510,7 @@ const services = [
     icon: 'trending',
     name: 'Digital Marketing',
     short: 'Joined up digital marketing strategies that attract customers and grow revenue.',
-    title: 'Digital Marketing Agency Colchester | CallsPedia',
+    title: 'Digital Marketing Agency Colchester | Callspeedia',
     description:
       'Digital marketing agency in Colchester. Joined up SEO, paid ads, social media, email and content that bring local businesses more customers.',
     h1: 'Digital Marketing in Colchester',
@@ -557,7 +557,7 @@ const services = [
     icon: 'share',
     name: 'Social Media Marketing',
     short: 'Scroll stopping content and campaigns that grow your audience and your sales.',
-    title: 'Social Media Marketing Colchester | CallsPedia',
+    title: 'Social Media Marketing Colchester | Callspeedia',
     description:
       'Social media marketing in Colchester: content creation, community management and paid social on Facebook, Instagram, LinkedIn and TikTok.',
     h1: 'Social Media Marketing in Colchester',
@@ -604,7 +604,7 @@ const services = [
     icon: 'target',
     name: 'Google & Facebook Ads',
     short: 'Targeted pay per click campaigns that bring in leads and sales from day one.',
-    title: 'Google Ads & Facebook Ads Colchester | PPC | CallsPedia',
+    title: 'Google Ads & Facebook Ads Colchester | PPC | Callspeedia',
     description:
       'Google Ads and Facebook Ads management from a Colchester PPC agency. Targeted local campaigns, conversion tracking and clear monthly reporting.',
     h1: 'Google & Facebook Ads in Colchester',
