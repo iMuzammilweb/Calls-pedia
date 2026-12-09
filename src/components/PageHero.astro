@@ -3,10 +3,9 @@
 import HeroMedia from './HeroMedia.astro';
 import Crumbs from './Crumbs.astro';
 import Label from './Label.astro';
-import PhotoCredit from './PhotoCredit.astro';
 import type { Crumb } from '../lib/utils';
-interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: Crumb[]; photo?: string; credit?: string }
-const { eyebrow, title, lead, crumbs = [], photo = 'hero', credit } = Astro.props;
+interface Props { eyebrow?: string; title: string; lead?: string; crumbs?: Crumb[]; photo?: string }
+const { eyebrow, title, lead, crumbs = [], photo = 'hero' } = Astro.props;
 const hasAside = Astro.slots.has('aside');
 ---
 <section class="page-hero grain" data-hero>
@@ -23,5 +22,4 @@ const hasAside = Astro.slots.has('aside');
     </div>
     <slot name="aside" />
   </div>
-  {credit && <div class="container hero-credit"><PhotoCredit name={credit} /></div>}
 </section>

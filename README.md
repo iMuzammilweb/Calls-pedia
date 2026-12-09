@@ -32,10 +32,10 @@ npm run preview   # preview the built /dist folder
 ## Notes
 - Portfolio: 28 real, live sites taken from the imuzammil.com portfolio. Their screenshots are in `public/assets/img/projects/`. Projects marked `featured: true` appear on the homepage.
 - Testimonials are **still samples**. Replace them with genuine reviews in `src/data/portfolio.ts` before launch.
-- Homepage hero photo: `public/assets/img/hero.jpg` (plus `hero-1200.jpg`). It shows Colchester Castle, from Wikimedia Commons (Jonathan Dann, CC BY-SA 4.0). The licence requires the credit line under the hero, so keep it while you use the photo.
+- Homepage hero photo: `public/assets/img/hero.jpg` (plus `hero-1200.jpg`). It shows Colchester Castle, from Wikimedia Commons (Jonathan Dann, CC BY-SA 4.0). Its credit is on the Photo Credits page.
 - Other photos: `public/assets/img/photos/`. Each has a full size `.webp` and a smaller `-md.webp`. The Unsplash photos are generic stock images, so the alt text describes the picture and does not claim it shows your team. To use your own photo, replace both sizes under the same name. Which photo goes where is set in `src/lib/utils.ts` (`CAT_PHOTO`, `POST_PHOTO`) and the `photo` prop on each `PageHero`.
 - Area pages: `src/data/areas.ts` holds the 18 areas (copy, postcode, landmarks, FAQs, nearby areas). It builds `/areas/` plus one page per area, e.g. `/areas/lexden/`. The same list drives the area chips, the footer links and the schema's `areaServed`. To add an area, copy an entry, write genuine local copy and add `area-<slug>.webp` and `area-<slug>-md.webp` to `public/assets/img/photos/`.
-- Area photos come from Wikimedia Commons under Creative Commons licences. Each one needs its credit (in `credits` in `areas.ts`). The credit prints automatically under the page hero, so don't remove those entries while the photos are in use.
+- Area photos come from Wikimedia Commons under Creative Commons licences, which require a credit. The credits (in `credits` in `areas.ts`) are listed on `/photo-credits/`, linked from the footer. Keep that page and its footer link while these photos are in use.
 - Writing style: the copy avoids dashes and hyphens mid sentence, the word "whether" and filler words. Keep new text in the same style.
 - AI search (AEO/GEO): every build writes `llms.txt` (a plain text summary for AI assistants) and a `robots.txt` that lets the main AI crawlers in.
 - `legacy/` holds the old zero dependency generator (`build.js`). Nothing uses it any more, so you can delete it.

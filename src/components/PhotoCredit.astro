@@ -1,8 +1,0 @@
----
-// Attribution line for Wikimedia Commons photos (required by their licences).
-import { creditFor, LICENSE_URL } from '../lib/utils';
-interface Props { name: string }
-const c = creditFor(Astro.props.name);
-const lic = c ? LICENSE_URL[c.license] : undefined;
----
-{c && <p class="photo-credit">Photo: <a href={c.source} target="_blank" rel="noopener">{c.title}</a> by {c.author}, {lic ? <a href={lic} target="_blank" rel="noopener license">{c.license}</a> : c.license}, via Wikimedia Commons (resized)</p>}

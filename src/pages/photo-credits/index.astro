@@ -1,0 +1,36 @@
+---
+// Attribution for the Wikimedia Commons photos (their CC BY / BY-SA licences require it).
+// Linked from the footer instead of printing a credit line under each hero.
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { credits, areas, aUrl, LICENSE_URL, type Credit } from '../../lib/utils';
+
+const usedOn = (key: string) => {
+  if (key === 'home') return { name: 'Homepage', url: '/', img: '/assets/img/hero-1200.jpg' };
+  if (key === 'areas-hero') return { name: 'Areas we serve', url: '/areas/', img: `/assets/img/photos/${key}-md.webp` };
+  const a = areas.find((x) => x.photo === key);
+  return { name: a ? a.name : key, url: a ? aUrl(a) : '/areas/', img: `/assets/img/photos/${key}-md.webp` };
+};
+const rows = Object.entries(credits as Record<string, Credit>).map(([key, c]) => ({ c, ...usedOn(key) }));
+---
+<Base title="Photo Credits | CallsPedia" description="Credits and licences for the photos of Colchester used on the CallsPedia website." noindex>
+<PageHero crumbs={[{ name: 'Photo Credits' }]} title="Photo credits" lead="The photos of Colchester on this website come from Wikimedia Commons. Thank you to the photographers who share their work under Creative Commons licences. Each photo has been resized for the web." />
+<section class="section s-light">
+  <div class="container">
+    <table class="credits-table">
+      <thead><tr><th>Photo</th><th>Used on</th><th>Title and photographer</th><th>Licence</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td><img src={r.img} alt="" width="96" height="64" loading="lazy" decoding="async" /></td>
+            <td><a class="text-link" href={r.url}>{r.name}</a></td>
+            <td><a class="text-link" href={r.c.source} target="_blank" rel="noopener">{r.c.title}</a> by {r.c.author}</td>
+            <td>{LICENSE_URL[r.c.license] ? <a class="text-link" href={LICENSE_URL[r.c.license]} target="_blank" rel="noopener license">{r.c.license}</a> : r.c.license}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p style="margin-top:2rem">Other photos on this website are from Unsplash and are used under the Unsplash licence.</p>
+  </div>
+</section>
+</Base>
