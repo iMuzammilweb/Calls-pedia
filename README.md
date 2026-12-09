@@ -26,7 +26,8 @@ npm run preview   # preview the built /dist folder
 | Icons | `src/lib/icons.ts` |
 | Design | `src/styles/global.css` |
 | Behaviour (menu, animations, WebGL ripple, forms, filters) | `src/scripts/main.js` |
-| Images, favicon, OG image | `public/assets/img/` |
+| Images, icons, social share image (`og-image.png`) | `public/assets/img/` (plus `public/favicon.ico` and `public/site.webmanifest`) |
+| Logo and icon source files | `brand/` |
 
 ## Notes
 - Portfolio: 28 real, live sites taken from the imuzammil.com portfolio. Their screenshots are in `public/assets/img/projects/`. Projects marked `featured: true` appear on the homepage.
